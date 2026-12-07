@@ -1,19 +1,21 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#F4F0E8" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="12W Desk" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HSC Desk" />
   <link rel="icon" id="favicon-link" />
   <link rel="manifest" id="pwa-manifest-link" />
   <link rel="apple-touch-icon" id="apple-touch-icon-link" />
-  <title>HSC · CET · JEE — Gamified Field Desk &amp; Telemetry HUD</title>
+  <title>HSC · CET · JEE — Field Desk &amp; Telemetry HUD</title>
   <style>
     /* ==========================================================================
-       1. ANALOGUE MATERIAL 3 + SCI-FI HUD DESIGN TOKENS (100% SELF-CONTAINED)
+       1. ANALOGUE MATERIAL 3 + SCI-FI HUD DESIGN TOKENS
        ========================================================================== */
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -64,10 +66,12 @@
       --shadow-sheet: 0 -6px 28px rgba(28, 27, 24, 0.24);
       --topbar-height: 54px;
       --nav-height: 64px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     [data-theme="dark"] {
-      --bg-paper: #181715;
+      --bg-paper: #161513;
       --dot-color: rgba(244, 240, 232, 0.08);
       --surface-card: #21201D;
       --surface-tonal: #2A2824;
@@ -124,8 +128,8 @@
     }
 
     body {
-      padding-top: var(--topbar-height);
-      padding-bottom: calc(var(--nav-height) + 20px);
+      padding-top: calc(var(--topbar-height) + var(--safe-top));
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
     }
 
     @media (min-width: 768px) {
@@ -144,20 +148,27 @@
       display: none !important;
     }
 
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--terra-main);
+      outline-offset: 2px;
+    }
+
     /* ==========================================================================
-       3. SINGLE-ROW MOBILE TOP BAR WITH STATS HUD & REWARD PILLS
+       3. SINGLE-ROW FIXED TOP BAR
        ========================================================================== */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: var(--topbar-height);
+      height: calc(var(--topbar-height) + var(--safe-top));
+      padding-top: var(--safe-top);
+      padding-left: 10px;
+      padding-right: 10px;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
       gap: 6px;
       background-color: var(--surface-card);
       border-bottom: 1px solid var(--hairline);
@@ -166,7 +177,8 @@
     @media (min-width: 768px) {
       .topbar {
         left: 86px;
-        padding: 0 24px;
+        padding-left: 24px;
+        padding-right: 24px;
       }
     }
 
@@ -177,7 +189,6 @@
       min-width: 0;
     }
 
-    /* Glowing Sci-Fi STATS HUD Button */
     .hud-launch-btn {
       height: 36px;
       padding: 0 10px;
@@ -191,7 +202,7 @@
       letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
       flex-shrink: 0;
@@ -199,7 +210,7 @@
     }
 
     .hud-launch-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .hud-pulse-dot {
@@ -216,7 +227,6 @@
       50% { opacity: 0.45; transform: scale(0.8); }
     }
 
-    /* Live Reward Counter Pill */
     .reward-pill-btn {
       height: 36px;
       padding: 0 9px;
@@ -232,6 +242,11 @@
       gap: 4px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.1s ease;
+    }
+
+    .reward-pill-btn:active {
+      transform: scale(0.96);
     }
 
     .topbar-actions {
@@ -252,7 +267,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s ease;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
     .icon-btn:active {
@@ -277,13 +292,16 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: var(--nav-height);
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
       z-index: 30;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       background-color: var(--surface-card);
       border-top: 1px solid var(--hairline);
-      padding: 6px 2px;
+      padding-top: 6px;
+      padding-left: 2px;
+      padding-right: 2px;
     }
 
     @media (min-width: 768px) {
@@ -297,6 +315,7 @@
         grid-template-rows: repeat(5, 72px);
         align-content: start;
         padding-top: 18px;
+        padding-bottom: 0;
         border-top: none;
         border-right: 1px solid var(--hairline);
       }
@@ -356,6 +375,7 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--terra-main);
+      box-shadow: 0 0 0 2px var(--surface-card);
     }
 
     /* ==========================================================================
@@ -377,7 +397,6 @@
       }
     }
 
-    /* Interactive Telemetry & Mission Card */
     .telemetry-hero {
       background: linear-gradient(145deg, #09111E 0%, #102033 55%, #163329 100%);
       color: #F1F5F9;
@@ -388,6 +407,11 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
+      transition: transform 0.12s ease;
+    }
+
+    .telemetry-hero:active {
+      transform: scale(0.99);
     }
 
     .telemetry-hero-grid {
@@ -438,7 +462,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* Countdown Pills Strip inside Hero */
     .countdown-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -471,7 +494,6 @@
       margin-top: 2px;
     }
 
-    /* Guardrail Attention Cards */
     .guardrail-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -525,7 +547,6 @@
       line-height: 1.4;
     }
 
-    /* Standard Analogue Card */
     .card {
       background-color: var(--surface-card);
       border: 1px solid var(--hairline);
@@ -613,7 +634,7 @@
       border-radius: 12px;
       background-color: var(--surface-tonal);
       border: 1px solid var(--hairline);
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
     }
 
     .check-row + .check-row {
@@ -642,6 +663,7 @@
       cursor: pointer;
       flex-shrink: 0;
       margin-top: 1px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
 
     .tactile-box:checked {
@@ -723,7 +745,7 @@
     }
 
     /* ==========================================================================
-       7. REWARD COUNTER & VAULT (PIZZA, MOVIES, FAST FOOD & CHIPS)
+       7. REWARD COUNTER & VAULT
        ========================================================================== */
     .reward-summary-banner {
       background-color: var(--forest-deep);
@@ -820,6 +842,11 @@
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-redeem:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .btn-redeem:disabled {
@@ -863,7 +890,7 @@
       background-size: 24px 24px;
       color: var(--hud-text);
       overflow-y: auto;
-      padding: 14px 14px 36px;
+      padding: calc(14px + var(--safe-top)) 14px calc(36px + var(--safe-bottom));
     }
 
     .hud-inner {
@@ -878,6 +905,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--hud-border);
     }
@@ -901,6 +929,7 @@
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .hud-orbital-card {
@@ -1027,14 +1056,24 @@
       gap: 3px;
     }
 
+    .segmented-bar-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: var(--surface-tonal-strong);
+      border: 1px solid var(--hairline);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+    }
+
     .seg-btn {
-      padding: 8px;
-      border-radius: 9px;
+      padding: 7px 6px;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1051,6 +1090,7 @@
       align-items: center;
       gap: 6px;
       overflow-x: auto;
+      scroll-snap-type: x proximity;
       padding-bottom: 4px;
       scrollbar-width: none;
     }
@@ -1068,7 +1108,9 @@
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
+      scroll-snap-align: start;
       cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .chip.active {
@@ -1111,6 +1153,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
     }
 
     .btn-tonal {
@@ -1128,6 +1175,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-tonal:active {
+      transform: scale(0.97);
     }
 
     .btn-danger {
@@ -1160,6 +1212,12 @@
       color: var(--ink-primary);
       text-align: left;
       cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .preset-btn.active {
+      border-color: var(--terra-main);
+      background-color: var(--terra-tint);
     }
 
     .preset-btn strong {
@@ -1175,18 +1233,18 @@
 
     .sub-pill-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-bottom: 8px;
     }
 
     .sub-pill {
-      padding: 7px 4px;
+      padding: 7px 3px;
       border-radius: 9px;
       border: 1px solid var(--hairline);
       background-color: var(--surface-tonal);
       color: var(--ink-secondary);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
       cursor: pointer;
@@ -1277,13 +1335,13 @@
 
     .sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       background-color: var(--surface-card);
       border-top: 1px solid var(--hairline-strong);
       border-radius: 20px 20px 0 0;
-      padding: 18px 16px 24px;
+      padding: 18px 16px calc(24px + var(--safe-bottom));
       box-shadow: var(--shadow-sheet);
     }
 
@@ -1311,7 +1369,7 @@
 
     .xp-toast {
       position: fixed;
-      bottom: calc(var(--nav-height) + 14px);
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 14px);
       left: 50%;
       transform: translateX(-50%) translateY(8px);
       z-index: 80;
@@ -1364,9 +1422,16 @@
       height: 96px;
       border-radius: 24px;
       border: 1px solid var(--hairline-strong);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
       flex-shrink: 0;
       display: block;
+      background-image:
+        linear-gradient(45deg, rgba(128, 128, 128, 0.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(128, 128, 128, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.12) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
 
     .icon-preset-grid {
@@ -1383,7 +1448,7 @@
       background-color: var(--surface-card);
       color: var(--ink-primary);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
@@ -1401,8 +1466,8 @@
     .swatch-dot {
       width: 14px;
       height: 14px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
 
@@ -1447,25 +1512,24 @@
        ======================================================================== -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="hud-launch-btn" onclick="openStatsHud()" aria-label="Open Futuristic Stats HUD">
+      <button type="button" class="hud-launch-btn" onclick="openStatsHud()" aria-label="Open Futuristic Stats HUD">
         <span class="hud-pulse-dot"></span>
         <span>STATS HUD · <span id="topbar-pct">0.0%</span></span>
       </button>
 
-      <button class="reward-pill-btn" onclick="switchTab('rewards')" aria-label="Open Reward Vault">
-        <span>REWARDS</span>
-        <span id="topbar-rewards-badge">0</span>
+      <button type="button" class="reward-pill-btn" onclick="switchTab('rewards')" aria-label="Open Reward Vault">
+        <span>REWARDS · <span id="topbar-rewards-badge">0</span></span>
       </button>
     </div>
 
     <div class="topbar-actions">
-      <button class="icon-btn" onclick="openBackupSheet()" title="Customize App Icon, Backup & Reset" aria-label="App Icon and Settings">
+      <button type="button" class="icon-btn" onclick="openBackupSheet()" title="App Icon Studio, Backup & Reset" aria-label="App Icon Studio and Settings">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21"/></svg>
       </button>
-      <button class="icon-btn" onclick="openBackupSheet(true)" title="Reset Everything to 0%" aria-label="Reset Progress">
+      <button type="button" class="icon-btn" onclick="openBackupSheet(true)" title="Reset Everything to 0%" aria-label="Reset Progress">
         <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
       </button>
-      <button class="icon-btn" onclick="toggleTheme()" title="Toggle Paper / Charcoal Mode" aria-label="Toggle Theme">
+      <button type="button" class="icon-btn" onclick="toggleTheme()" title="Toggle Paper / Charcoal Mode" aria-label="Toggle Theme">
         <svg id="theme-icon-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
@@ -1475,31 +1539,31 @@
        MATERIAL 3 NAVIGATION BAR (5 TABS)
        ======================================================================== -->
   <nav class="bottom-nav" aria-label="Primary Navigation">
-    <button class="nav-item active" data-tab="today" onclick="switchTab('today')">
+    <button type="button" class="nav-item active" data-tab="today" onclick="switchTab('today')">
       <span class="nav-pill">
         <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       </span>
       <span>Today</span>
     </button>
-    <button class="nav-item" data-tab="plan" onclick="switchTab('plan')">
+    <button type="button" class="nav-item" data-tab="plan" onclick="switchTab('plan')">
       <span class="nav-pill">
         <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       </span>
-      <span>12-Wk Plan</span>
+      <span>6-Wk Plan</span>
     </button>
-    <button class="nav-item" data-tab="timer" onclick="switchTab('timer')">
+    <button type="button" class="nav-item" data-tab="timer" onclick="switchTab('timer')">
       <span class="nav-pill">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/><line x1="10" y1="2" x2="14" y2="2"/></svg>
       </span>
       <span>Timer</span>
     </button>
-    <button class="nav-item" data-tab="errors" onclick="switchTab('errors')">
+    <button type="button" class="nav-item" data-tab="errors" onclick="switchTab('errors')">
       <span class="nav-pill">
         <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       </span>
       <span>Error Log</span>
     </button>
-    <button class="nav-item" data-tab="rewards" onclick="switchTab('rewards')">
+    <button type="button" class="nav-item" data-tab="rewards" onclick="switchTab('rewards')">
       <span class="nav-pill">
         <span id="nav-reward-dot" class="nav-badge-dot hidden"></span>
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
@@ -1514,21 +1578,20 @@
   <main class="main-container">
 
     <!-- ======================================================================
-         TAB 1: TODAY (TELEMETRY CARD + COUNTDOWNS + XP DAILY PROTOCOL)
+         TAB 1: TODAY
          ====================================================================== -->
     <section id="view-today" class="view-section">
 
-      <!-- Interactive Overall Percentage & XP Telemetry Card (Opens Stats HUD) -->
-      <div class="telemetry-hero" onclick="openStatsHud()">
+      <!-- Interactive Overall Percentage & XP Telemetry Card -->
+      <div class="telemetry-hero" onclick="openStatsHud()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openStatsHud()">
         <div class="telemetry-hero-grid">
           <div>
             <div class="telemetry-kicker">OVERALL READINESS · TAP FOR SCI-FI HUD ↗</div>
             <div class="telemetry-big-pct" id="hero-big-pct">0.0%</div>
-            <div class="telemetry-xp-sub" id="hero-xp-readout">0 / 12,000 XP · 0 SPENDABLE XP</div>
+            <div class="telemetry-xp-sub" id="hero-xp-readout">0 / 12,500 XP · 0 SPENDABLE XP</div>
             <div class="telemetry-rank-badge" id="hero-rank-badge">RANK: INITIATE</div>
           </div>
 
-          <!-- Mini Live Orbital Ring -->
           <svg width="86" height="86" viewBox="0 0 90 90" style="flex-shrink: 0;">
             <circle cx="45" cy="45" r="36" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="7" />
             <circle id="hero-mini-arc" cx="45" cy="45" r="36" fill="none" stroke="#38BDF8"
@@ -1539,11 +1602,10 @@
           </svg>
         </div>
 
-        <!-- Countdown Milestones Strip -->
         <div class="countdown-strip">
           <div class="cd-pill">
             <div class="cd-label">Coverage Cutoff</div>
-            <div class="cd-val" id="cd-jan10">Jan 10</div>
+            <div class="cd-val" id="cd-jan11">Jan 11</div>
           </div>
           <div class="cd-pill">
             <div class="cd-label">Prac + JEE Run</div>
@@ -1576,15 +1638,15 @@
             <div class="card-title">Today's Execution Protocol</div>
           </div>
           <div style="display: flex; gap: 4px;">
-            <button class="chip active" id="btn-mode-weekday" onclick="setDayMode('weekday')">Weekday</button>
-            <button class="chip" id="btn-mode-sunday" onclick="setDayMode('sunday')">Sunday</button>
+            <button type="button" class="chip active" id="btn-mode-weekday" onclick="setDayMode('weekday')">Weekday</button>
+            <button type="button" class="chip" id="btn-mode-sunday" onclick="setDayMode('sunday')">Sunday</button>
           </div>
         </div>
 
         <div id="protocol-weekday-list"></div>
 
         <div id="protocol-sunday-box" class="hidden">
-          <div class="check-row ${state.sundayDone?.sunA ? 'done' : ''}" id="sunday-row-a">
+          <div class="check-row" id="sunday-row-a">
             <input type="checkbox" class="tactile-box" id="chk-sun-a" onchange="toggleSundayBlock('sunA')" />
             <div class="row-body" onclick="toggleSundayBlock('sunA')">
               <div class="row-title">Alternate Sunday A: Sit one strict 3-hr timed Board Paper (+40 XP)</div>
@@ -1594,26 +1656,26 @@
           <div class="check-row" id="sunday-row-b" style="margin-top: 8px;">
             <input type="checkbox" class="tactile-box" id="chk-sun-b" onchange="toggleSundayBlock('sunB')" />
             <div class="row-body" onclick="toggleSundayBlock('sunB')">
-              <div class="row-title">Alternate Sunday B: Coaching Test + Log 3 Mistakes (+40 XP)</div>
-              <div class="row-meta"><span class="stamp stamp-xp">+40 XP</span><span class="stamp stamp-neutral">Wk 9: 2 JEE Mocks</span></div>
+              <div class="row-title">Alternate Sunday B: Coaching Test + 3-Line Error Audit (+40 XP)</div>
+              <div class="row-meta"><span class="stamp stamp-xp">+40 XP</span><span class="stamp stamp-neutral">Wk 7: 2 JEE Mocks</span></div>
             </div>
           </div>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hairline);">
           <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--ink-secondary);" id="daily-count-label">0/9 blocks checked</span>
-          <button class="row-action-btn" onclick="resetDailyBlocks()">Reset Day</button>
+          <button type="button" class="row-action-btn" onclick="resetDailyBlocks()">Reset Day</button>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         TAB 2: 12-WK PLAN (48 CHAPTERS + 5-STEP PROTOCOL = +200 XP / CHAPTER)
+         TAB 2: 6-WK PLAN (ALL 47 CHAPTERS + WEEKS 7–8 EXAM READINESS)
          ====================================================================== -->
     <section id="view-plan" class="view-section hidden">
       <div class="segmented-bar">
-        <button class="seg-btn active" data-subview="weeks" onclick="setSyllabusSub('weeks')">Weeks 1–12 Roadmap</button>
-        <button class="seg-btn" data-subview="triage" onclick="setSyllabusSub('triage')">All 48 Chapters Triage</button>
+        <button type="button" class="seg-btn active" data-subview="weeks" onclick="setSyllabusSub('weeks')">Weeks 1–8 Roadmap</button>
+        <button type="button" class="seg-btn" data-subview="triage" onclick="setSyllabusSub('triage')">All 47 Chapters Triage</button>
       </div>
 
       <div id="sub-weeks" style="margin-top: 12px;">
@@ -1621,7 +1683,7 @@
         <div class="card" style="margin-top: 8px;" id="week-detail-card"></div>
 
         <div class="alert-panel alert-terra" style="margin-top: 12px;">
-          <div class="alert-kicker">FEB 8 – FEB 20 HSC THEORY EXAM WINDOW</div>
+          <div class="alert-kicker">FEB 8 – FEB 20 HSC EXAM GAP PLAYBOOK</div>
           <div class="alert-copy">
             Feb 08 English · Feb 12 Physics (Feb 9–11 Phy-only) · Feb 16 Chemistry (Feb 13–15 Chem-only) · Feb 20 Maths (Feb 17–19 Math-only).
           </div>
@@ -1663,28 +1725,28 @@
           </svg>
 
           <div class="timer-controls">
-            <button class="btn-primary" id="btn-timer-toggle" onclick="toggleTimer()">▶ Start Sprint</button>
-            <button class="btn-tonal" onclick="resetTimer()">Reset</button>
+            <button type="button" class="btn-primary" id="btn-timer-toggle" onclick="toggleTimer()">▶ Start Sprint</button>
+            <button type="button" class="btn-tonal" onclick="resetTimer()">Reset</button>
           </div>
 
-          <button class="btn-tonal" style="width: 100%; margin-top: 10px;" onclick="logCompletedSprintManual()">
+          <button type="button" class="btn-tonal" style="width: 100%; margin-top: 10px;" onclick="logCompletedSprintManual()">
             ✓ Log Completed Offline Sprint (+50 XP)
           </button>
 
           <div class="preset-grid">
-            <button class="preset-btn" onclick="selectPreset(25, 'ROTE / DRILL SPRINT', 'Cover-Write-Check Block')">
+            <button type="button" class="preset-btn active" data-mins="25" onclick="selectPreset(25, 'ROTE / DRILL SPRINT', 'Cover-Write-Check Block')">
               <strong>25m Rote / Drill</strong>
-              <span>3×25m morning or afternoon block</span>
+              <span>Morning heavy or afternoon PYQ sprint</span>
             </button>
-            <button class="preset-btn" onclick="selectPreset(10, 'REVIEW LADDER', 'Blank Paper Recall (1d / 3d / 7d)')">
-              <strong>10m Review Ladder</strong>
-              <span>10m per past chapter from blank</span>
+            <button type="button" class="preset-btn" data-mins="10" onclick="selectPreset(10, 'ROLLING RECALL DECK', '1d / 3d / 7d Blank Paper Recall')">
+              <strong>10m Rolling Recall Deck</strong>
+              <span>Active index card recall from blank</span>
             </button>
-            <button class="preset-btn" onclick="selectPreset(20, 'ENGLISH / POWER NAP', 'Formats + Q&As or Max 20m Nap')">
-              <strong>20m English / Nap</strong>
-              <span>Daily formats or strict 20m cap</span>
+            <button type="button" class="preset-btn" data-mins="20" onclick="selectPreset(20, 'ENGLISH / 5TH SUB / NAP', 'Formats, 5th Sub or Max 20m Nap')">
+              <strong>20m English / 5th Sub / Nap</strong>
+              <span>Daily language anchor or strict 20m nap</span>
             </button>
-            <button class="preset-btn" onclick="selectPreset(30, 'JEE HARD CAP', '10 Triple-Overlap PYQs Max')">
+            <button type="button" class="preset-btn" data-mins="30" onclick="selectPreset(30, 'JEE HARD CAP', '10 Triple-Overlap PYQs Max')">
               <strong>30m JEE Hard Cap</strong>
               <span>Max daily JEE dry-run allowance</span>
             </button>
@@ -1699,7 +1761,7 @@
     <section id="view-errors" class="view-section hidden">
       <div class="alert-panel alert-terra" style="margin-bottom: 12px;">
         <div class="alert-kicker">NIGHTLY 21:15 RITUAL · +35 XP PER ENTRY</div>
-        <div class="alert-copy">Log Today's 3 Mistakes — Capture the trap, exact Balbharati rule/formula, and next-time check for Week 11 redo.</div>
+        <div class="alert-copy">Log Today's 3 Mistakes — Capture the trap, exact Balbharati rule/formula, and next-time check for Week 8 redo.</div>
       </div>
 
       <div class="card">
@@ -1717,6 +1779,7 @@
             <button type="button" class="sub-pill" data-sub="Chemistry" onclick="selectErrSub('Chemistry')">Chemistry</button>
             <button type="button" class="sub-pill" data-sub="Maths" onclick="selectErrSub('Maths')">Maths</button>
             <button type="button" class="sub-pill" data-sub="English" onclick="selectErrSub('English')">English</button>
+            <button type="button" class="sub-pill" data-sub="5th Sub" onclick="selectErrSub('5th Sub')">5th Sub</button>
           </div>
           <input id="err-chap" type="text" class="input-field" placeholder="Chapter name (e.g. Wave Optics)" required />
           <textarea id="err-text" rows="3" class="ruled-textarea" required
@@ -1739,9 +1802,8 @@
          ====================================================================== -->
     <section id="view-rewards" class="view-section hidden">
 
-      <!-- Reward Counter Summary Banner -->
       <div class="reward-summary-banner">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
           <span class="kicker" style="color: #A7F3D0;">TREAT VAULT &amp; REWARD COUNTER</span>
           <span class="stamp" style="background: rgba(255,255,255,0.14); color: #FFF; border-color: rgba(255,255,255,0.25);">SPENDING NEVER LOWERS %</span>
         </div>
@@ -1763,7 +1825,6 @@
         </div>
       </div>
 
-      <!-- XP Treat Redemption Counter -->
       <div class="card" style="margin-top: 12px;">
         <div class="card-header">
           <div>
@@ -1775,7 +1836,6 @@
         <div class="treat-grid" id="treat-shop-grid"></div>
       </div>
 
-      <!-- Achievement Milestone Unlocks -->
       <div class="card" style="margin-top: 12px;">
         <div class="card-header">
           <div>
@@ -1787,7 +1847,6 @@
         <div id="milestone-list-container"></div>
       </div>
 
-      <!-- Stamped Analog Treat Receipt Log -->
       <div class="card" style="margin-top: 12px;">
         <div class="card-header">
           <div>
@@ -1810,12 +1869,11 @@
       <div class="hud-header">
         <div>
           <div class="hud-title">ORBITAL TELEMETRY // READINESS HUD</div>
-          <div class="mono" style="font-size: 10px; color: var(--hud-muted);">TARGET POOL: 12,000 XP = 100.0% BOARD &amp; CET MASTERY</div>
+          <div class="mono" style="font-size: 10px; color: var(--hud-muted);">TARGET POOL: 12,500 XP = 100.0% BOARD &amp; CET MASTERY</div>
         </div>
-        <button class="hud-close-btn" onclick="closeStatsHud()">✕ CLOSE HUD</button>
+        <button type="button" class="hud-close-btn" onclick="closeStatsHud()">✕ CLOSE HUD</button>
       </div>
 
-      <!-- Central Orbital Plasma Ring -->
       <div class="hud-orbital-card">
         <svg class="hud-orbital-svg" viewBox="0 0 230 230">
           <defs>
@@ -1825,29 +1883,24 @@
               <stop offset="100%" stop-color="#F59E0B" />
             </linearGradient>
           </defs>
-          <!-- Outer rotating dashed radar ring -->
           <circle class="hud-spin-ring" cx="115" cy="115" r="106" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.2" stroke-dasharray="6 6" />
           <circle cx="115" cy="115" r="95" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1" />
-          <!-- Base track -->
           <circle cx="115" cy="115" r="82" fill="none" stroke="rgba(56,189,248,0.14)" stroke-width="12" />
-          <!-- Dynamic Plasma Progress Arc -->
           <circle id="hud-main-arc" cx="115" cy="115" r="82" fill="none" stroke="url(#hudPlasmaGrad)"
                   stroke-width="12" stroke-linecap="round"
                   stroke-dasharray="515.22" stroke-dashoffset="515.22"
                   transform="rotate(-90 115 115)" />
-          <!-- Center Readout -->
           <text x="115" y="106" text-anchor="middle" class="mono" style="font-size: 32px; font-weight: 800; fill: #FFFFFF;" id="hud-pct-text">0.0%</text>
-          <text x="115" y="126" text-anchor="middle" class="mono" style="font-size: 10.5px; font-weight: 700; fill: #38BDF8;" id="hud-xp-text">0 / 12,000 XP</text>
+          <text x="115" y="126" text-anchor="middle" class="mono" style="font-size: 10.5px; font-weight: 700; fill: #38BDF8;" id="hud-xp-text">0 / 12,500 XP</text>
           <text x="115" y="143" text-anchor="middle" class="mono" style="font-size: 9px; font-weight: 700; fill: #7C92B0;">READINESS INDEX</text>
         </svg>
 
         <div class="hud-rank-pill" id="hud-rank-pill">RANK TIER 01 // INITIATE</div>
       </div>
 
-      <!-- 4 Live Telemetry Counters -->
       <div class="hud-stat-grid">
         <div class="hud-stat-tile">
-          <div class="hud-stat-num" id="hud-stat-chapters">0 / 48</div>
+          <div class="hud-stat-num" id="hud-stat-chapters">0 / 47</div>
           <div class="hud-stat-lbl">Chapters Done</div>
         </div>
         <div class="hud-stat-tile">
@@ -1864,19 +1917,16 @@
         </div>
       </div>
 
-      <!-- Subject Mastery Telemetry Bars -->
       <div class="hud-panel-box">
         <div class="mono" style="font-size: 11px; font-weight: 800; color: var(--hud-cyan); letter-spacing: 0.06em;">SUBJECT MASTERY TELEMETRY</div>
         <div id="hud-subject-bars"></div>
       </div>
 
-      <!-- XP Yield Breakdown by Chapter Tier -->
       <div class="hud-panel-box">
         <div class="mono" style="font-size: 11px; font-weight: 800; color: var(--hud-amber); letter-spacing: 0.06em;">XP YIELD BREAKDOWN BY CHAPTER TIER</div>
         <div id="hud-tier-breakdown"></div>
       </div>
 
-      <!-- XP Source Breakdown Bars -->
       <div class="hud-panel-box">
         <div class="mono" style="font-size: 11px; font-weight: 800; color: var(--hud-emerald); letter-spacing: 0.06em;">XP ENGINE CONTRIBUTION BREAKDOWN</div>
         <div id="hud-xp-breakdown"></div>
@@ -1895,7 +1945,7 @@
           <div class="kicker" id="sheet-ch-meta">WEEK 1 · PHYSICS</div>
           <div class="card-title" style="font-size: 16px;" id="sheet-ch-title">Chapter Name</div>
         </div>
-        <button class="icon-btn" onclick="closeChapterSheet()" aria-label="Close">
+        <button type="button" class="icon-btn" onclick="closeChapterSheet()" aria-label="Close">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -1905,14 +1955,14 @@
       <div class="alert-panel alert-slate" style="margin-top: 12px;" id="sheet-ch-rule"></div>
 
       <div style="display: flex; gap: 8px; margin-top: 14px;">
-        <button class="btn-tonal" style="flex: 1;" onclick="logErrorFromSheet()">Log 3-Line Error (+35 XP)</button>
-        <button class="btn-primary" style="flex: 1;" onclick="closeChapterSheet()">Done</button>
+        <button type="button" class="btn-tonal" style="flex: 1;" onclick="logErrorFromSheet()">Log 3-Line Error (+35 XP)</button>
+        <button type="button" class="btn-primary" style="flex: 1;" onclick="closeChapterSheet()">Done</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       BOTTOM SHEET: APP ICON CUSTOMIZER, STORAGE & RESET
+       BOTTOM SHEET: APP ICON STUDIO, STORAGE & RESET
        ======================================================================== -->
   <div id="backup-sheet" class="scrim hidden" onclick="if(event.target===this) closeBackupSheet()">
     <div class="sheet">
@@ -1920,46 +1970,50 @@
       <div class="card-header">
         <div>
           <div class="kicker">ANDROID HOME SCREEN · PWA &amp; BACKUP</div>
-          <div class="card-title" style="font-size: 16px;">App Icon Customizer &amp; Storage</div>
+          <div class="card-title" style="font-size: 16px;">App Icon Studio &amp; Backup</div>
         </div>
-        <button class="icon-btn" onclick="closeBackupSheet()" aria-label="Close">
+        <button type="button" class="icon-btn" onclick="closeBackupSheet()" aria-label="Close">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
-      <!-- Built-In App Icon Customizer -->
       <div class="icon-customizer-box">
         <div class="kicker" style="margin-bottom: 8px;">1. ANDROID HOME SCREEN ICON STUDIO</div>
 
         <div class="icon-preview-row">
           <canvas id="icon-preview-canvas" width="192" height="192" class="squircle-preview"></canvas>
           <div style="flex: 1; min-width: 0;">
-            <div style="font-size: 13px; font-weight: 800;">Live 96×96 Squircle Preview</div>
+            <div style="font-size: 13px; font-weight: 800;">Live 96×96 Launcher Preview</div>
             <div style="font-size: 11px; color: var(--ink-secondary); margin-top: 2px; line-height: 1.35;">
               Generates 192×192 &amp; 512×512 PNG icons in your PWA manifest.
             </div>
-            <div class="segmented-bar" style="margin-top: 8px;">
-              <button type="button" class="seg-btn active" id="btn-icon-style-hud" onclick="setIconStyle('hud')">HUD Ring</button>
+            <div class="segmented-bar-3" style="margin-top: 8px;">
+              <button type="button" class="seg-btn active" id="btn-icon-style-circle" onclick="setIconStyle('circle')">Circle Tick</button>
+              <button type="button" class="seg-btn" id="btn-icon-style-hud" onclick="setIconStyle('hud')">HUD Ring</button>
               <button type="button" class="seg-btn" id="btn-icon-style-stamp" onclick="setIconStyle('stamp')">Stamp</button>
             </div>
           </div>
         </div>
 
-        <!-- 4 One-Tap Presets -->
+        <!-- 5 One-Tap Presets -->
         <div class="icon-preset-grid">
-          <button type="button" class="icon-preset-btn active" data-preset="hud" onclick="applyIconPreset('hud')">
+          <button type="button" class="icon-preset-btn active" data-preset="marty" onclick="applyIconPreset('marty')">
+            <span class="swatch-dot" style="background: #F24E1E; border-color: #111111;"></span>
+            <span>Marty Orange</span>
+          </button>
+          <button type="button" class="icon-preset-btn" data-preset="hud" onclick="applyIconPreset('hud')">
             <span class="swatch-dot" style="background: #0B101B; border-color: #38BDF8;"></span>
             <span>Futuristic HUD</span>
           </button>
           <button type="button" class="icon-preset-btn" data-preset="forest" onclick="applyIconPreset('forest')">
-            <span class="swatch-dot" style="background: #2F5233;"></span>
+            <span class="swatch-dot" style="background: #234227;"></span>
             <span>Field Desk Ink</span>
           </button>
           <button type="button" class="icon-preset-btn" data-preset="terra" onclick="applyIconPreset('terra')">
-            <span class="swatch-dot" style="background: #B84A27;"></span>
+            <span class="swatch-dot" style="background: #D95D39;"></span>
             <span>Terracotta Stamp</span>
           </button>
-          <button type="button" class="icon-preset-btn" data-preset="gold" onclick="applyIconPreset('gold')">
+          <button type="button" class="icon-preset-btn" data-preset="gold" onclick="applyIconPreset('gold')" style="grid-column: span 2;">
             <span class="swatch-dot" style="background: #1C1B1F; border-color: #EAB308;"></span>
             <span>Midnight Gold</span>
           </button>
@@ -1968,20 +2022,20 @@
         <!-- Badge Text / Emoji Input -->
         <div class="color-row">
           <span class="mono" style="font-size: 11px; font-weight: 800;">BADGE TEXT / EMOJI</span>
-          <input type="text" id="icon-text-input" maxlength="4" value="HUD"
+          <input type="text" id="icon-text-input" maxlength="4" value="✓"
                  class="input-field mono" style="width: 110px; margin-bottom: 0; padding: 6px 9px; text-align: center; font-weight: 800;"
-                 oninput="updateCustomIconFromInputs()" placeholder="12W / ⚡" />
+                 oninput="updateCustomIconFromInputs()" placeholder="✓ / 6W" />
         </div>
 
         <!-- Background Color Swatches + Native Picker -->
         <div class="color-row">
           <span class="mono" style="font-size: 11px; font-weight: 800;">BACKGROUND</span>
           <div class="swatch-group">
+            <button type="button" class="swatch-btn" style="background: #F24E1E;" onclick="setIconColors('#F24E1E', null)" title="Marty Orange"></button>
             <button type="button" class="swatch-btn" style="background: #0B101B;" onclick="setIconColors('#0B101B', null)" title="Orbital Slate"></button>
-            <button type="button" class="swatch-btn" style="background: #2F5233;" onclick="setIconColors('#2F5233', null)" title="Forest Ink"></button>
-            <button type="button" class="swatch-btn" style="background: #B84A27;" onclick="setIconColors('#B84A27', null)" title="Terracotta"></button>
+            <button type="button" class="swatch-btn" style="background: #234227;" onclick="setIconColors('#234227', null)" title="Forest Ink"></button>
             <button type="button" class="swatch-btn" style="background: #1C1B1F;" onclick="setIconColors('#1C1B1F', null)" title="Charcoal"></button>
-            <input type="color" id="icon-bg-picker" value="#0B101B" class="color-picker-native" oninput="setIconColors(this.value, null)" />
+            <input type="color" id="icon-bg-picker" value="#F24E1E" class="color-picker-native" oninput="setIconColors(this.value, null)" />
           </div>
         </div>
 
@@ -1989,11 +2043,11 @@
         <div class="color-row" style="margin-bottom: 10px;">
           <span class="mono" style="font-size: 11px; font-weight: 800;">ACCENT / INK</span>
           <div class="swatch-group">
+            <button type="button" class="swatch-btn" style="background: #111111;" onclick="setIconColors(null, '#111111')" title="Solid Black"></button>
             <button type="button" class="swatch-btn" style="background: #38BDF8;" onclick="setIconColors(null, '#38BDF8')" title="HUD Cyan"></button>
             <button type="button" class="swatch-btn" style="background: #F5F2EB;" onclick="setIconColors(null, '#F5F2EB')" title="Paper Cream"></button>
             <button type="button" class="swatch-btn" style="background: #EAB308;" onclick="setIconColors(null, '#EAB308')" title="Ochre Gold"></button>
-            <button type="button" class="swatch-btn" style="background: #10B981;" onclick="setIconColors(null, '#10B981')" title="Emerald"></button>
-            <input type="color" id="icon-fg-picker" value="#38BDF8" class="color-picker-native" oninput="setIconColors(null, this.value)" />
+            <input type="color" id="icon-fg-picker" value="#111111" class="color-picker-native" oninput="setIconColors(null, this.value)" />
           </div>
         </div>
 
@@ -2012,7 +2066,7 @@
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
-        <button class="btn-tonal" onclick="exportBackupJson()">Export JSON</button>
+        <button type="button" class="btn-tonal" onclick="exportBackupJson()">Export JSON</button>
         <label class="btn-tonal" style="cursor: pointer;">
           Import JSON
           <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
@@ -2020,14 +2074,14 @@
       </div>
 
       <div style="padding-top: 12px; border-top: 1px dashed var(--hairline);">
-        <button id="btn-reset-arm" class="btn-danger" onclick="armResetConfirm()">Reset Everything to 0%</button>
+        <button type="button" id="btn-reset-arm" class="btn-danger" onclick="armResetConfirm()">Reset Everything to 0%</button>
         <div id="reset-confirm-row" class="hidden" style="margin-top: 8px;">
           <div style="font-size: 12px; font-weight: 700; color: var(--terra-ink); margin-bottom: 8px;">
             Wipe all XP, percentage progress, chapters, sprints, error logs, and reward receipts back to 0?
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button class="btn-tonal" onclick="cancelResetConfirm()">Cancel</button>
-            <button class="btn-primary" onclick="executeFullReset()">Yes, Reset to 0%</button>
+            <button type="button" class="btn-tonal" onclick="cancelResetConfirm()">Cancel</button>
+            <button type="button" class="btn-primary" onclick="executeFullReset()">Yes, Reset to 0%</button>
           </div>
         </div>
       </div>
@@ -2038,168 +2092,181 @@
   <div id="xp-toast" class="xp-toast">+20 XP</div>
 
   <script>
-    const STORAGE_KEY = 'hsc_m3_gamified_hud_v2';
+    'use strict';
+
+    const STORAGE_KEY = 'hsc_m3_6wk_desk_v1';
+    const TARGET_TOTAL_XP = 12500;
 
     // ========================================================================
-    // 1. ZERO-STATE SYLLABUS, TIER-WEIGHTED XP ENGINE & BLUEPRINT DATA
+    // 1. SANDBOX-PROOF STORAGE ADAPTER (NEVER CRASHES IN RESTRICTED WEBVIEWS)
     // ========================================================================
+    const SafeStorage = (() => {
+      const mem = Object.create(null);
+      let hasLocal = false;
+      try {
+        const probe = '__hsc_probe__';
+        window.localStorage.setItem(probe, '1');
+        window.localStorage.removeItem(probe);
+        hasLocal = true;
+      } catch (e) {
+        hasLocal = false;
+      }
+      return {
+        isPersistentAvailable: () => hasLocal,
+        get(key) {
+          if (hasLocal) {
+            try { return window.localStorage.getItem(key); } catch (e) {}
+          }
+          return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
+        },
+        set(key, val) {
+          mem[key] = String(val);
+          if (hasLocal) {
+            try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+          }
+        },
+        remove(key) {
+          delete mem[key];
+          if (hasLocal) {
+            try { window.localStorage.removeItem(key); } catch (e) {}
+          }
+        }
+      };
+    })();
+
+    // ========================================================================
+    // 2. REMODELED 6-WEEK SYLLABUS (47 CLASS 12 PCM CHAPTERS + WEEKS 7–8)
+    // ========================================================================
+    const TIER_META = {
+      BOSS: { tier: 4, label: 'BOSS', stepXp: 40, bonusXp: 120, totalXp: 320, stampClass: 'stamp-tier-4', color: '#F24E1E' },
+      HIGH: { tier: 3, label: 'HIGH', stepXp: 30, bonusXp: 90, totalXp: 240, stampClass: 'stamp-tier-3', color: '#F59E0B' },
+      CORE: { tier: 2, label: 'CORE', stepXp: 20, bonusXp: 60, totalXp: 160, stampClass: 'stamp-tier-2', color: '#10B981' },
+      LITE: { tier: 1, label: 'LITE', stepXp: 12, bonusXp: 40, totalXp: 100, stampClass: 'stamp-tier-1', color: '#38BDF8' }
+    };
+
     const CHAPTERS_TEMPLATE = [
-      // Week 1
-      { id: 'p1', wk: 1, sub: 'Physics', name: 'Wave Optics', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'p2', wk: 1, sub: 'Physics', name: 'Electrostatics', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c1', wk: 1, sub: 'Chemistry', name: 'Chemical Thermodynamics', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c2', wk: 1, sub: 'Chemistry', name: 'Groups 16, 17 & 18 (p-block)', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm1', wk: 1, sub: 'Maths', name: 'Differentiation', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm2', wk: 1, sub: 'Maths', name: 'Mathematical Logic', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      // Week 1 (Dec 01–07) — 7 Chapters
+      { id: 'p1', wk: 1, sub: 'Physics', name: 'Electrostatics', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'p2', wk: 1, sub: 'Physics', name: 'Physics Thermodynamics', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'p3', wk: 1, sub: 'Physics', name: 'Magnetic Materials', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'c1', wk: 1, sub: 'Chemistry', name: 'Chemical Thermodynamics', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c2', wk: 1, sub: 'Chemistry', name: 'Solid State', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm1', wk: 1, sub: 'Maths', name: 'Differentiation', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm2', wk: 1, sub: 'Maths', name: 'Mathematical Logic', tierKey: 'HIGH', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
 
-      // Week 2
-      { id: 'p3', wk: 2, sub: 'Physics', name: 'Current Electricity', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'p4', wk: 2, sub: 'Physics', name: 'Electromagnetic Induction (EMI)', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c3', wk: 2, sub: 'Chemistry', name: 'Aldehydes, Ketones & Carboxylic Acids', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c4', wk: 2, sub: 'Chemistry', name: 'Electrochemistry', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm3', wk: 2, sub: 'Maths', name: 'Applications of Derivatives', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm4', wk: 2, sub: 'Maths', name: 'Matrices', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      // Week 2 (Dec 08–14) — 7 Chapters
+      { id: 'p4', wk: 2, sub: 'Physics', name: 'Current Electricity', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'p5', wk: 2, sub: 'Physics', name: 'Dual Nature of Radiation & Matter', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c3', wk: 2, sub: 'Chemistry', name: 'Electrochemistry', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c4', wk: 2, sub: 'Chemistry', name: 'Introduction to Polymer Chemistry', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'c5', wk: 2, sub: 'Chemistry', name: 'Green Chemistry & Nanochemistry', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm3', wk: 2, sub: 'Maths', name: 'Applications of Derivatives', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm4', wk: 2, sub: 'Maths', name: 'Matrices', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
 
-      // Week 3
-      { id: 'p5', wk: 3, sub: 'Physics', name: 'Magnetic Fields due to Electric Current', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'p6', wk: 3, sub: 'Physics', name: 'AC Circuits', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c5', wk: 3, sub: 'Chemistry', name: 'd & f Block Elements', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c6', wk: 3, sub: 'Chemistry', name: 'Halogen Derivatives', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm5', wk: 3, sub: 'Maths', name: 'Indefinite Integration', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm6', wk: 3, sub: 'Maths', name: 'Trigonometric Functions', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      // Week 3 (Dec 15–21) — 6 Chapters
+      { id: 'p6', wk: 3, sub: 'Physics', name: 'Magnetic Fields due to Electric Current', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'p7', wk: 3, sub: 'Physics', name: 'Semiconductor Devices', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c6', wk: 3, sub: 'Chemistry', name: 'Aldehydes, Ketones & Carboxylic Acids', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c7', wk: 3, sub: 'Chemistry', name: 'Biomolecules', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm5', wk: 3, sub: 'Maths', name: 'Indefinite Integration', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm6', wk: 3, sub: 'Maths', name: 'Linear Programming (LPP)', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
 
-      // Week 4
-      { id: 'p7', wk: 4, sub: 'Physics', name: 'Thermodynamics', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'p8', wk: 4, sub: 'Physics', name: 'Rotational Dynamics', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c7', wk: 4, sub: 'Chemistry', name: 'Coordination Compounds', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c8', wk: 4, sub: 'Chemistry', name: 'Alcohols, Phenols & Ethers', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'm7', wk: 4, sub: 'Maths', name: 'Definite Integration', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm8', wk: 4, sub: 'Maths', name: 'Vectors', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      // Week 4 (Dec 22–28) — 8 Chapters
+      { id: 'p8', wk: 4, sub: 'Physics', name: 'Electromagnetic Induction (EMI)', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'p9', wk: 4, sub: 'Physics', name: 'AC Circuits', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'p10', wk: 4, sub: 'Physics', name: 'Structure of Atoms & Nuclei', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c8', wk: 4, sub: 'Chemistry', name: 'Coordination Compounds', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c9', wk: 4, sub: 'Chemistry', name: 'Amines', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm7', wk: 4, sub: 'Maths', name: 'Definite Integration', tierKey: 'HIGH', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm8', wk: 4, sub: 'Maths', name: 'Application of Definite Integration', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm9', wk: 4, sub: 'Maths', name: 'Pair of Straight Lines', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
 
-      // Week 5
-      { id: 'p9', wk: 5, sub: 'Physics', name: 'KTG & Radiation (Radiation summary)', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'p10', wk: 5, sub: 'Physics', name: 'Mechanical Properties of Fluids', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c9', wk: 5, sub: 'Chemistry', name: 'Solutions', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c10', wk: 5, sub: 'Chemistry', name: 'Chemical Kinetics', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm9', wk: 5, sub: 'Maths', name: 'Line & Plane', priority: 'DO FIRST', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm10', wk: 5, sub: 'Maths', name: 'Pair of Straight Lines', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      // Week 5 (Dec 29–Jan 04) — 6 Chapters
+      { id: 'p11', wk: 5, sub: 'Physics', name: 'Rotational Dynamics', tierKey: 'BOSS', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'p12', wk: 5, sub: 'Physics', name: 'Kinetic Theory of Gases & Radiation', tierKey: 'HIGH', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'c10', wk: 5, sub: 'Chemistry', name: 'Halogen Derivatives', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c11', wk: 5, sub: 'Chemistry', name: 'Alcohols, Phenols & Ethers', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm10', wk: 5, sub: 'Maths', name: 'Vectors', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm11', wk: 5, sub: 'Maths', name: 'Trigonometric Functions', tierKey: 'HIGH', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
 
-      // Week 6
-      { id: 'p11', wk: 6, sub: 'Physics', name: 'Oscillations', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'p12', wk: 6, sub: 'Physics', name: 'Superposition of Waves', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c11', wk: 6, sub: 'Chemistry', name: 'Ionic Equilibria', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c12', wk: 6, sub: 'Chemistry', name: 'Solid State', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'm11', wk: 6, sub: 'Maths', name: 'Differential Equations', priority: 'DO FIRST', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'm12', wk: 6, sub: 'Maths', name: 'Application of Definite Integration', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-
-      // Week 7
-      { id: 'p13', wk: 7, sub: 'Physics', name: 'Dual Nature of Radiation & Matter', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'p14', wk: 7, sub: 'Physics', name: 'Structure of Atoms & Nuclei', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'c13', wk: 7, sub: 'Chemistry', name: 'Amines', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c14', wk: 7, sub: 'Chemistry', name: 'Biomolecules', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'm13', wk: 7, sub: 'Maths', name: 'Probability & Binomial Distribution', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'm14', wk: 7, sub: 'Maths', name: 'Linear Programming (LPP)', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-
-      // Week 8
-      { id: 'p15', wk: 8, sub: 'Physics', name: 'Semiconductor Devices', priority: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
-      { id: 'p16', wk: 8, sub: 'Physics', name: 'Magnetic Materials', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c15', wk: 8, sub: 'Chemistry', name: 'Polymer Chemistry', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'c16', wk: 8, sub: 'Chemistry', name: 'Green Chemistry & Nanochemistry', priority: 'SUMMARY', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
-      { id: 'm15', wk: 8, sub: 'Maths', name: 'Class 11 CET Patch (Sets, Straight Line, Circle)', priority: 'CORE', overlap: 'CLASS 11 PATCH', done: false, steps: [false, false, false, false, false] },
-      { id: 'm16', wk: 8, sub: 'Maths', name: 'Jan 10 Cutoff Catch-up & Formula Audit', priority: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] }
+      // Week 6 (Jan 05–Jan 11) — 13 Chapters (47 Total)
+      { id: 'p13', wk: 6, sub: 'Physics', name: 'Wave Optics', tierKey: 'BOSS', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'p14', wk: 6, sub: 'Physics', name: 'Mechanical Properties of Fluids', tierKey: 'HIGH', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'p15', wk: 6, sub: 'Physics', name: 'Oscillations', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'p16', wk: 6, sub: 'Physics', name: 'Superposition of Waves', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'c12', wk: 6, sub: 'Chemistry', name: 'Solutions', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c13', wk: 6, sub: 'Chemistry', name: 'Chemical Kinetics', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c14', wk: 6, sub: 'Chemistry', name: 'Ionic Equilibria', tierKey: 'CORE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'c15', wk: 6, sub: 'Chemistry', name: 'Elements of Groups 16, 17 & 18 (p-block)', tierKey: 'HIGH', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'c16', wk: 6, sub: 'Chemistry', name: 'Transition & Inner Transition Elements (d & f-block)', tierKey: 'HIGH', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm12', wk: 6, sub: 'Maths', name: 'Line & Plane', tierKey: 'BOSS', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm13', wk: 6, sub: 'Maths', name: 'Differential Equations', tierKey: 'BOSS', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] },
+      { id: 'm14', wk: 6, sub: 'Maths', name: 'Probability Distributions', tierKey: 'CORE', overlap: 'TRIPLE OVERLAP', done: false, steps: [false, false, false, false, false] },
+      { id: 'm15', wk: 6, sub: 'Maths', name: 'Binomial Distribution', tierKey: 'LITE', overlap: 'BOARD + CET', done: false, steps: [false, false, false, false, false] }
     ];
 
-    // Boss chapters that carry heavy Board + CET + JEE weightage
-    const BOSS_IDS = new Set([
-      'p1', 'p2', 'p3', 'p4', 'p5', 'p7', 'p8',
-      'c1', 'c3', 'c4', 'c6', 'c7',
-      'm1', 'm3', 'm5', 'm8', 'm9', 'm11'
-    ]);
-
     function getChapterTier(ch) {
-      if (ch.priority === 'SUMMARY') {
-        return { tier: 1, tag: 'LITE', stepXp: 12, bonusXp: 40, totalXp: 100, stampClass: 'stamp-tier-1', color: '#94A3B8' };
-      }
-      if (BOSS_IDS.has(ch.id) || (ch.priority === 'DO FIRST' && ch.overlap === 'TRIPLE OVERLAP')) {
-        return { tier: 4, tag: 'BOSS', stepXp: 40, bonusXp: 120, totalXp: 320, stampClass: 'stamp-tier-4', color: '#F97316' };
-      }
-      if (ch.priority === 'DO FIRST' || ch.overlap === 'TRIPLE OVERLAP') {
-        return { tier: 3, tag: 'HIGH', stepXp: 30, bonusXp: 90, totalXp: 240, stampClass: 'stamp-tier-3', color: '#F59E0B' };
-      }
-      return { tier: 2, tag: 'CORE', stepXp: 20, bonusXp: 60, totalXp: 160, stampClass: 'stamp-tier-2', color: '#10B981' };
+      return TIER_META[ch.tierKey] || TIER_META.CORE;
     }
 
-    // Dynamically calculate total 12-week target XP so 100.0% = full 12-week plan mastery
-    const MAX_CHAPTERS_XP = CHAPTERS_TEMPLATE.reduce((acc, ch) => acc + getChapterTier(ch).totalXp, 0);
-    const MAX_PHASE2_XP = 15 * 50; // 15 Phase 2 board paper & mock tasks
-    const TARGET_TOTAL_XP = MAX_CHAPTERS_XP + MAX_PHASE2_XP + 1750; // Scaled cleanly to 13,500 XP
+    const MAX_CHAPTERS_XP = CHAPTERS_TEMPLATE.reduce((sum, ch) => sum + getChapterTier(ch).totalXp, 0);
 
     const PHASE2_TEMPLATE = {
-      9: {
-        dates: 'Jan 11 – Jan 17',
+      7: {
+        dates: 'Jan 12 – Jan 19',
         title: 'Timed Board Papers & Practical Journals',
         tasks: [
-          { label: 'Physics: 3 Timed Board Papers (3 hrs each)', done: false },
-          { label: 'Chemistry: 3 Timed Board Papers (3 hrs each)', done: false },
-          { label: 'Maths: 3 Timed Board Papers (3 hrs each)', done: false },
+          { label: 'Physics: 3 Strict Timed Board Papers (3 hrs each)', done: false },
+          { label: 'Chemistry: 3 Strict Timed Board Papers (3 hrs each)', done: false },
+          { label: 'Maths: 3 Strict Timed Board Papers (3 hrs each)', done: false },
           { label: 'Sundays Only: 2 JEE Main Mocks', done: false },
-          { label: 'Finish & certify all Practical Journals before Jan 20', done: false }
+          { label: 'Certify & finish all Practical Journals before Jan 20', done: false }
         ]
       },
-      10: {
-        dates: 'Jan 18 – Jan 24',
-        title: 'Practicals Start (Jan 20) & JEE Window 1',
+      8: {
+        dates: 'Jan 20 – Feb 06',
+        title: 'Practicals (Target 28/30) & JEE Session 1 Dry Run',
         tasks: [
-          { label: 'HSC Practicals / Orals (Target 28/30)', done: false },
-          { label: 'Day before JEE: Recall only (no heavy study)', done: false },
+          { label: 'HSC Practicals / Orals (Target 28/30 Phy & Chem)', done: false },
+          { label: 'Day before JEE: Recall only (zero heavy study)', done: false },
           { label: 'JEE Main Session 1 Dry Run (target ~10+ net correct)', done: false },
-          { label: 'Maintain 3-hour daily study floor', done: false }
-        ]
-      },
-      11: {
-        dates: 'Jan 25 – Jan 31',
-        title: 'JEE Window Ends → Back to 5 Hrs + Error Redo',
-        tasks: [
-          { label: 'Restore 5-hour daily cadence after Jan 30', done: false },
-          { label: 'Maths & Chemistry full board paper sets', done: false },
-          { label: 'Redo every single trap in your 3-Line Error Log', done: false }
-        ]
-      },
-      12: {
-        dates: 'Feb 01 – Feb 07',
-        title: 'Final Paper Sets, Blank Recall & English Ramp',
-        tasks: [
-          { label: 'Last paper set per subject (Physics, Chemistry, Maths)', done: false },
-          { label: 'Written recall from blank: derivations, reactions, formulas', done: false },
-          { label: 'English: 45 min/day (formats + Q&As for Feb 8)', done: false }
+          { label: 'Redo every single trap in your 3-Line Error Log', done: false },
+          { label: 'English 45m/day ramp (formats + Q&As for Feb 8)', done: false }
         ]
       }
     };
 
+    const MAX_PHASE2_XP = Object.values(PHASE2_TEMPLATE).reduce((acc, w) => acc + w.tasks.length * 50, 0);
+
     const WEEK_RANGES = {
-      1: 'Nov 16 – Nov 22', 2: 'Nov 23 – Nov 29', 3: 'Nov 30 – Dec 06', 4: 'Dec 07 – Dec 13',
-      5: 'Dec 14 – Dec 20', 6: 'Dec 21 – Dec 27', 7: 'Dec 28 – Jan 03', 8: 'Jan 04 – Jan 10',
-      9: 'Jan 11 – Jan 17', 10: 'Jan 18 – Jan 24', 11: 'Jan 25 – Jan 31', 12: 'Feb 01 – Feb 07'
+      1: 'Dec 01 – Dec 07',
+      2: 'Dec 08 – Dec 14',
+      3: 'Dec 15 – Dec 21',
+      4: 'Dec 22 – Dec 28',
+      5: 'Dec 29 – Jan 04',
+      6: 'Jan 05 – Jan 11',
+      7: 'Jan 12 – Jan 19',
+      8: 'Jan 20 – Feb 06'
     };
 
     const PROTOCOL_STEP_LABELS = [
       '1. Mark ~12 board repeaters from last 5–8 yrs papers',
       '2. Cover-write-check loops: Diagram + 5–7 steps',
-      '3. Make 1 index card per chapter',
+      '3. Make 1 index card for the Rolling 5-Card Deck',
       '4. Drill PYQs: 10 Board + 10 CET/JEE',
       '5. Write 3-line error log'
     ];
 
     const DAILY_SCHEDULE = [
-      { id: 'b1', time: '07:45', title: 'Wake, water, 10-min walk', preset: 10 },
-      { id: 'b2', time: '08:00–09:30', title: 'Rote block (3×25m): today\'s chapter Q&As, cover-write-check', preset: 25 },
-      { id: 'b3', time: '09:45–10:30', title: 'Review ladder: 10m each on 1d, 3d, 7d old chapters from blank', preset: 10 },
-      { id: 'b4', time: '10:30–13:00', title: 'Free: lunch, rest, English (20m/day from Wk 3), backlog', preset: 20 },
-      { id: 'b5', time: '13:00–14:30', title: 'Drill block (3×25m): 10 board PYQs + 10 CET/JEE PYQs', preset: 25 },
-      { id: 'b6', time: '14:30–17:00', title: 'Flex: nap (20m max), error log, JEE PYQs (30m hard cap)', preset: 30 },
-      { id: 'b7', time: '17:00–20:00', title: 'Coaching (note 5 key lines only)', preset: 25 },
-      { id: 'b8', time: '21:15–21:45', title: 'Light recall from blank paper + log 3 errors', preset: 30 },
-      { id: 'b9', time: '23:00', title: 'Sleep alarm (no all-nighters)', preset: 10 }
+      { id: 'b1', time: '07:45', title: 'Wake, water, 10m walk', preset: 10 },
+      { id: 'b2', time: '08:00–10:00', title: 'Heavy Anchor Block (2h deep derivation / problem work)', preset: 25 },
+      { id: 'b3', time: '10:15–10:45', title: 'Rolling 5-Card Recall Deck (1d/3d/7d blank recall)', preset: 10 },
+      { id: 'b4', time: '10:45–13:15', title: 'Lunch, rest, English (20m) & 5th Subject anchor', preset: 20 },
+      { id: 'b5', time: '13:15–14:45', title: 'Light Blitz Chapter + 10 Board & 10 CET PYQs', preset: 25 },
+      { id: 'b6', time: '14:45–17:00', title: 'Flex: 20m max power nap + 30m JEE Hard Cap', preset: 30 },
+      { id: 'b7', time: '17:00–20:00', title: 'Coaching (5 key lines capture only)', preset: 25 },
+      { id: 'b8', time: '21:15–21:45', title: 'Blank paper recall + log 3 errors', preset: 30 },
+      { id: 'b9', time: '23:00', title: 'Hard sleep cutoff (no all-nighters)', preset: 10 }
     ];
 
     // Custom Inline SVG Icons for Pizza, Movies, Fast Food & Chips
@@ -2223,13 +2290,14 @@
       { id: 'ms_1500', xp: 1500, key: 'movie', title: 'Full Movie Night', sub: '1,500 XP Consistency' },
       { id: 'ms_3500', xp: 3500, key: 'pizza', title: 'Loaded Pizza Feast', sub: '3,500 XP Foundation' },
       { id: 'ms_7500', xp: 7500, key: 'movie', title: 'Pizza + Movie Marathon', sub: '7,500 XP Syllabus Surge' },
-      { id: 'ms_12000', xp: 12000, key: 'pizza', title: 'Ultimate 90%+ Victory Feast', sub: '12,000 XP 100% Readiness' }
+      { id: 'ms_12500', xp: 12500, key: 'pizza', title: 'Ultimate 90%+ Victory Feast', sub: '12,500 XP 100% Readiness' }
     ];
 
     const ICON_PRESETS = {
+      marty: { preset: 'marty', style: 'circle', text: '✓', bg: '#F24E1E', fg: '#111111' },
       hud: { preset: 'hud', style: 'hud', text: 'HUD', bg: '#0B101B', fg: '#38BDF8' },
-      forest: { preset: 'forest', style: 'stamp', text: '12W', bg: '#2F5233', fg: '#F5F2EB' },
-      terra: { preset: 'terra', style: 'stamp', text: '90%', bg: '#B84A27', fg: '#FAF8F3' },
+      forest: { preset: 'forest', style: 'stamp', text: '6W', bg: '#234227', fg: '#F6F3EC' },
+      terra: { preset: 'terra', style: 'stamp', text: '90%', bg: '#D95D39', fg: '#FAF8F3' },
       gold: { preset: 'gold', style: 'hud', text: '⚡', bg: '#1C1B1F', fg: '#EAB308' }
     };
 
@@ -2244,7 +2312,7 @@
         selectedErrSub: 'Physics',
         sprintsCompleted: 0,
         spentXp: 0,
-        iconConfig: { ...ICON_PRESETS.hud },
+        iconConfig: { ...ICON_PRESETS.marty },
         chapters: JSON.parse(JSON.stringify(CHAPTERS_TEMPLATE)),
         phase2: JSON.parse(JSON.stringify(PHASE2_TEMPLATE)),
         dailyDone: {},
@@ -2258,7 +2326,1038 @@
     let state = buildFreshZeroState();
 
     // ========================================================================
-    // 12. APP ICON CUSTOMIZER, PWA MANIFEST, BACKUP & FULL 0% RESET
+    // 3. STATE MIGRATION, VALIDATION & PERSISTENCE
+    // ========================================================================
+    function hydrateAndValidateState(rawObj) {
+      const base = buildFreshZeroState();
+      if (!rawObj || typeof rawObj !== 'object') return base;
+
+      base.theme = rawObj.theme === 'dark' ? 'dark' : 'light';
+      base.tab = ['today', 'plan', 'timer', 'errors', 'rewards'].includes(rawObj.tab) ? rawObj.tab : 'today';
+      base.syllabusSub = rawObj.syllabusSub === 'triage' ? 'triage' : 'weeks';
+      base.selectedWeek = (Number(rawObj.selectedWeek) >= 1 && Number(rawObj.selectedWeek) <= 8) ? Number(rawObj.selectedWeek) : 1;
+      base.triageFilter = typeof rawObj.triageFilter === 'string' ? rawObj.triageFilter : 'ALL';
+      base.dayMode = rawObj.dayMode === 'sunday' ? 'sunday' : 'weekday';
+      base.selectedErrSub = ['Physics', 'Chemistry', 'Maths', 'English', '5th Sub'].includes(rawObj.selectedErrSub) ? rawObj.selectedErrSub : 'Physics';
+      base.sprintsCompleted = Math.max(0, Number(rawObj.sprintsCompleted) || 0);
+      base.spentXp = Math.max(0, Number(rawObj.spentXp) || 0);
+
+      if (rawObj.iconConfig && typeof rawObj.iconConfig === 'object') {
+        base.iconConfig = {
+          preset: typeof rawObj.iconConfig.preset === 'string' ? rawObj.iconConfig.preset : 'marty',
+          style: ['circle', 'hud', 'stamp'].includes(rawObj.iconConfig.style) ? rawObj.iconConfig.style : 'circle',
+          text: typeof rawObj.iconConfig.text === 'string' ? rawObj.iconConfig.text.slice(0, 4) : '✓',
+          bg: typeof rawObj.iconConfig.bg === 'string' ? rawObj.iconConfig.bg : '#F24E1E',
+          fg: typeof rawObj.iconConfig.fg === 'string' ? rawObj.iconConfig.fg : '#111111'
+        };
+      }
+
+      if (Array.isArray(rawObj.chapters)) {
+        const savedMap = new Map(rawObj.chapters.map(c => [c.id, c]));
+        base.chapters.forEach(ch => {
+          const match = savedMap.get(ch.id);
+          if (match) {
+            ch.done = Boolean(match.done);
+            if (Array.isArray(match.steps) && match.steps.length === 5) {
+              ch.steps = match.steps.map(Boolean);
+            } else if (ch.done) {
+              ch.steps = [true, true, true, true, true];
+            }
+          }
+        });
+      }
+
+      if (rawObj.phase2 && typeof rawObj.phase2 === 'object') {
+        [7, 8].forEach(wk => {
+          if (rawObj.phase2[wk] && Array.isArray(rawObj.phase2[wk].tasks)) {
+            base.phase2[wk].tasks.forEach((task, idx) => {
+              if (rawObj.phase2[wk].tasks[idx]) {
+                task.done = Boolean(rawObj.phase2[wk].tasks[idx].done);
+              }
+            });
+          }
+        });
+      }
+
+      if (rawObj.dailyDone && typeof rawObj.dailyDone === 'object') {
+        DAILY_SCHEDULE.forEach(b => {
+          if (rawObj.dailyDone[b.id]) base.dailyDone[b.id] = true;
+        });
+      }
+
+      if (rawObj.sundayDone && typeof rawObj.sundayDone === 'object') {
+        base.sundayDone = {
+          sunA: Boolean(rawObj.sundayDone.sunA),
+          sunB: Boolean(rawObj.sundayDone.sunB)
+        };
+      }
+
+      if (Array.isArray(rawObj.errors)) {
+        base.errors = rawObj.errors
+          .filter(e => e && typeof e.chap === 'string' && typeof e.text === 'string')
+          .map(e => ({
+            id: String(e.id || ('err_' + Math.random().toString(36).slice(2, 8))),
+            sub: String(e.sub || 'Physics'),
+            chap: String(e.chap),
+            text: String(e.text),
+            redone: Boolean(e.redone),
+            date: String(e.date || 'Today')
+          }));
+      }
+
+      if (rawObj.claimedMilestones && typeof rawObj.claimedMilestones === 'object') {
+        MILESTONES.forEach(ms => {
+          if (rawObj.claimedMilestones[ms.id]) base.claimedMilestones[ms.id] = true;
+        });
+      }
+
+      if (Array.isArray(rawObj.receipts)) {
+        base.receipts = rawObj.receipts.filter(r => r && typeof r.title === 'string').map(r => ({
+          id: String(r.id || ('rec_' + Math.random().toString(36).slice(2, 8))),
+          title: String(r.title),
+          source: String(r.source || 'Redeemed'),
+          date: String(r.date || 'Today')
+        }));
+      }
+
+      return base;
+    }
+
+    function loadState() {
+      const raw = SafeStorage.get(STORAGE_KEY);
+      if (!raw) {
+        state = buildFreshZeroState();
+        return;
+      }
+      try {
+        state = hydrateAndValidateState(JSON.parse(raw));
+      } catch (e) {
+        state = buildFreshZeroState();
+      }
+    }
+
+    function saveState() {
+      SafeStorage.set(STORAGE_KEY, JSON.stringify(state));
+      syncAllTelemetry();
+    }
+
+    // ========================================================================
+    // 4. TOAST FEEDBACK & WEB AUDIO CHIME
+    // ========================================================================
+    let toastTimer = null;
+    function showXpToast(message) {
+      const toast = document.getElementById('xp-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2100);
+    }
+
+    function playCompletionChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.11);
+          gain.gain.setValueAtTime(0.001, now + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.11);
+          osc.stop(now + i * 0.11 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    // ========================================================================
+    // 5. XP & READINESS TELEMETRY ENGINE (STARTS AT 0.0% & 0 XP)
+    // ========================================================================
+    function computeTelemetry() {
+      let chapterXp = 0;
+      let chaptersDone = 0;
+
+      const subjectStats = {
+        Physics: { earned: 0, max: 0, done: 0, total: 0, color: '#38BDF8' },
+        Chemistry: { earned: 0, max: 0, done: 0, total: 0, color: '#10B981' },
+        Maths: { earned: 0, max: 0, done: 0, total: 0, color: '#F59E0B' }
+      };
+
+      const tierStats = {
+        BOSS: { label: 'BOSS (320 XP)', earned: 0, max: 0, done: 0, total: 0, color: '#F24E1E' },
+        HIGH: { label: 'HIGH (240 XP)', earned: 0, max: 0, done: 0, total: 0, color: '#F59E0B' },
+        CORE: { label: 'CORE (160 XP)', earned: 0, max: 0, done: 0, total: 0, color: '#10B981' },
+        LITE: { label: 'LITE (100 XP)', earned: 0, max: 0, done: 0, total: 0, color: '#38BDF8' }
+      };
+
+      state.chapters.forEach(ch => {
+        const meta = getChapterTier(ch);
+        const completedSteps = ch.steps.filter(Boolean).length;
+        const isDone = ch.done || completedSteps === 5;
+        const earned = isDone ? meta.totalXp : completedSteps * meta.stepXp;
+
+        chapterXp += earned;
+        if (isDone) chaptersDone++;
+
+        if (subjectStats[ch.sub]) {
+          subjectStats[ch.sub].earned += earned;
+          subjectStats[ch.sub].max += meta.totalXp;
+          subjectStats[ch.sub].total++;
+          if (isDone) subjectStats[ch.sub].done++;
+        }
+
+        if (tierStats[ch.tierKey]) {
+          tierStats[ch.tierKey].earned += earned;
+          tierStats[ch.tierKey].max += meta.totalXp;
+          tierStats[ch.tierKey].total++;
+          if (isDone) tierStats[ch.tierKey].done++;
+        }
+      });
+
+      let phase2Xp = 0;
+      Object.values(state.phase2).forEach(wkObj => {
+        wkObj.tasks.forEach(t => {
+          if (t.done) phase2Xp += 50;
+        });
+      });
+
+      const dailyCount = Object.values(state.dailyDone).filter(Boolean).length
+        + (state.sundayDone.sunA ? 1 : 0)
+        + (state.sundayDone.sunB ? 1 : 0);
+      const dailyXp = dailyCount * 40;
+
+      const sprintsCount = state.sprintsCompleted || 0;
+      const sprintXp = sprintsCount * 50;
+
+      const errorsCount = state.errors.length;
+      const errorXp = errorsCount * 35;
+
+      const lifetimeXp = chapterXp + phase2Xp + dailyXp + sprintXp + errorXp;
+      const spendableXp = Math.max(0, lifetimeXp - (state.spentXp || 0));
+      const readinessPct = Math.min(100, (lifetimeXp / TARGET_TOTAL_XP) * 100);
+
+      let rankShort = 'INITIATE';
+      let rankFull = 'RANK TIER 01 // INITIATE';
+      if (readinessPct >= 90) {
+        rankShort = '90%+ LEGEND';
+        rankFull = 'RANK TIER 05 // 90%+ LEGEND';
+      } else if (readinessPct >= 65) {
+        rankShort = 'BOARD VANGUARD';
+        rankFull = 'RANK TIER 04 // BOARD VANGUARD';
+      } else if (readinessPct >= 35) {
+        rankShort = 'SYLLABUS STRIKER';
+        rankFull = 'RANK TIER 03 // SYLLABUS STRIKER';
+      } else if (readinessPct >= 10) {
+        rankShort = 'FIELD CADET';
+        rankFull = 'RANK TIER 02 // FIELD CADET';
+      }
+
+      const unclaimedTokens = MILESTONES.filter(m => lifetimeXp >= m.xp && !state.claimedMilestones[m.id]).length;
+
+      return {
+        chapterXp,
+        phase2Xp,
+        dailyXp,
+        sprintXp,
+        errorXp,
+        lifetimeXp,
+        spendableXp,
+        readinessPct,
+        rankShort,
+        rankFull,
+        chaptersDone,
+        totalChapters: state.chapters.length,
+        sprintsCount,
+        errorsCount,
+        treatsClaimed: state.receipts.length,
+        unclaimedTokens,
+        subjectStats,
+        tierStats
+      };
+    }
+
+    function syncAllTelemetry() {
+      const t = computeTelemetry();
+      const pctText = t.readinessPct.toFixed(1) + '%';
+
+      // Topbar
+      document.getElementById('topbar-pct').textContent = pctText;
+      document.getElementById('topbar-rewards-badge').textContent = String(t.treatsClaimed);
+      document.getElementById('nav-reward-dot').classList.toggle('hidden', t.unclaimedTokens === 0);
+
+      // Hero Banner
+      document.getElementById('hero-big-pct').textContent = pctText;
+      document.getElementById('hero-xp-readout').textContent =
+        `${t.lifetimeXp.toLocaleString()} / ${TARGET_TOTAL_XP.toLocaleString()} XP · ${t.spendableXp.toLocaleString()} SPENDABLE XP`;
+      document.getElementById('hero-rank-badge').textContent = `RANK: ${t.rankShort}`;
+      document.getElementById('hero-ring-txt').textContent = `${Math.round(t.readinessPct)}%`;
+
+      const miniCirc = 226.19;
+      document.getElementById('hero-mini-arc').setAttribute(
+        'stroke-dashoffset',
+        (miniCirc * (1 - t.readinessPct / 100)).toFixed(2)
+      );
+
+      // Sci-Fi Stats HUD Modal
+      document.getElementById('hud-pct-text').textContent = pctText;
+      document.getElementById('hud-xp-text').textContent =
+        `${t.lifetimeXp.toLocaleString()} / ${TARGET_TOTAL_XP.toLocaleString()} XP`;
+      document.getElementById('hud-rank-pill').textContent = t.rankFull;
+
+      const mainCirc = 515.22;
+      document.getElementById('hud-main-arc').setAttribute(
+        'stroke-dashoffset',
+        (mainCirc * (1 - t.readinessPct / 100)).toFixed(2)
+      );
+
+      document.getElementById('hud-stat-chapters').textContent = `${t.chaptersDone} / ${t.totalChapters}`;
+      document.getElementById('hud-stat-sprints').textContent = String(t.sprintsCount);
+      document.getElementById('hud-stat-errors').textContent = String(t.errorsCount);
+      document.getElementById('hud-stat-rewards').textContent = String(t.treatsClaimed);
+
+      // Subject Mastery Bars
+      const subBarsEl = document.getElementById('hud-subject-bars');
+      subBarsEl.innerHTML = Object.entries(t.subjectStats).map(([sub, s]) => {
+        const subPct = s.max > 0 ? Math.round((s.earned / s.max) * 100) : 0;
+        return `
+          <div class="hud-bar-row">
+            <div class="hud-bar-top">
+              <span>${sub} (${s.done}/${s.total} ch)</span>
+              <span style="color: ${s.color};">${s.earned.toLocaleString()} / ${s.max.toLocaleString()} XP (${subPct}%)</span>
+            </div>
+            <div class="hud-bar-track">
+              <div class="hud-bar-fill" style="width: ${subPct}%; background-color: ${s.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Tier Breakdown Bars
+      const tierEl = document.getElementById('hud-tier-breakdown');
+      tierEl.innerHTML = Object.values(t.tierStats).map(tr => {
+        const trPct = tr.max > 0 ? Math.round((tr.earned / tr.max) * 100) : 0;
+        return `
+          <div class="hud-bar-row">
+            <div class="hud-bar-top">
+              <span>${tr.label} · ${tr.done}/${tr.total}</span>
+              <span style="color: ${tr.color};">${tr.earned.toLocaleString()} / ${tr.max.toLocaleString()} XP</span>
+            </div>
+            <div class="hud-bar-track">
+              <div class="hud-bar-fill" style="width: ${trPct}%; background-color: ${tr.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // XP Source Breakdown
+      const sources = [
+        { label: '47 Class 12 Chapters', val: t.chapterXp, max: MAX_CHAPTERS_XP, color: '#38BDF8' },
+        { label: 'Weeks 7–8 Papers & Practicals', val: t.phase2Xp, max: MAX_PHASE2_XP, color: '#10B981' },
+        { label: 'Daily Protocol Blocks (+40 XP)', val: t.dailyXp, max: 1440, color: '#F59E0B' },
+        { label: 'Pomodoro Sprints (+50 XP)', val: t.sprintXp, max: 1500, color: '#A78BFA' },
+        { label: '3-Line Error Cards (+35 XP)', val: t.errorXp, max: 1050, color: '#F43F5E' }
+      ];
+      document.getElementById('hud-xp-breakdown').innerHTML = sources.map(src => {
+        const w = Math.min(100, Math.round((src.val / Math.max(1, src.max)) * 100));
+        return `
+          <div class="hud-bar-row">
+            <div class="hud-bar-top">
+              <span>${src.label}</span>
+              <span style="color: ${src.color};">${src.val.toLocaleString()} XP</span>
+            </div>
+            <div class="hud-bar-track">
+              <div class="hud-bar-fill" style="width: ${w}%; background-color: ${src.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openStatsHud() {
+      syncAllTelemetry();
+      document.getElementById('stats-hud-modal').classList.remove('hidden');
+    }
+
+    function closeStatsHud() {
+      document.getElementById('stats-hud-modal').classList.add('hidden');
+    }
+
+    // ========================================================================
+    // 6. NAVIGATION, THEME & DYNAMIC COUNTDOWNS
+    // ========================================================================
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `view-${tabName}`);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+      if (tabName === 'rewards') renderRewardsView();
+      if (tabName === 'plan') renderSyllabus();
+      if (tabName === 'errors') renderErrorList();
+      saveState();
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#161513' : '#F4F0E8');
+      const iconSvg = document.getElementById('theme-icon-svg');
+      if (iconSvg) {
+        iconSvg.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      showXpToast(state.theme === 'dark' ? 'Charcoal Desk Mode' : 'Unbleached Paper Mode');
+    }
+
+    function updateCountdowns() {
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const targetYear = now.getMonth() >= 9 ? currentYear + 1 : currentYear;
+      const msPerDay = 86400000;
+
+      const dJan11 = Math.ceil((new Date(targetYear, 0, 11) - now) / msPerDay);
+      const dJan20 = Math.ceil((new Date(targetYear, 0, 20) - now) / msPerDay);
+      const dFeb08 = Math.ceil((new Date(targetYear, 1, 8) - now) / msPerDay);
+
+      document.getElementById('cd-jan11').textContent = dJan11 > 0 ? `Jan 11 (${dJan11}d)` : 'Jan 11 · LIVE';
+      document.getElementById('cd-jan20').textContent = dJan20 > 0 ? `Jan 20 (${dJan20}d)` : 'Jan 20–30';
+      document.getElementById('cd-feb8').textContent = dFeb08 > 0 ? `Feb 08 (${dFeb08}d)` : 'Feb 08–20';
+    }
+
+    // ========================================================================
+    // 7. DAILY EXECUTION PROTOCOL (TAB 1)
+    // ========================================================================
+    function setDayMode(mode) {
+      state.dayMode = mode;
+      document.getElementById('btn-mode-weekday').classList.toggle('active', mode === 'weekday');
+      document.getElementById('btn-mode-sunday').classList.toggle('active', mode === 'sunday');
+      document.getElementById('protocol-weekday-list').classList.toggle('hidden', mode !== 'weekday');
+      document.getElementById('protocol-sunday-box').classList.toggle('hidden', mode !== 'sunday');
+      renderDailyProtocol();
+      saveState();
+    }
+
+    function renderDailyProtocol() {
+      const listEl = document.getElementById('protocol-weekday-list');
+      let foundNextUp = false;
+
+      listEl.innerHTML = DAILY_SCHEDULE.map(blk => {
+        const isDone = Boolean(state.dailyDone[blk.id]);
+        const isNextUp = !isDone && !foundNextUp;
+        if (isNextUp) foundNextUp = true;
+
+        return `
+          <div class="check-row ${isDone ? 'done' : ''} ${isNextUp ? 'next-up' : ''}">
+            <input type="checkbox" class="tactile-box" ${isDone ? 'checked' : ''} onchange="toggleDailyBlock('${blk.id}')" />
+            <div class="row-body" onclick="toggleDailyBlock('${blk.id}')">
+              <div class="row-title">${blk.title}</div>
+              <div class="row-meta">
+                <span class="stamp stamp-neutral">${blk.time}</span>
+                <span class="stamp stamp-xp">+40 XP</span>
+                ${isNextUp ? '<span class="stamp stamp-summary">NEXT UP</span>' : ''}
+              </div>
+            </div>
+            <button type="button" class="row-action-btn" onclick="launchBlockTimer(${blk.preset}, '${blk.time}')">▶ ${blk.preset}m</button>
+          </div>
+        `;
+      }).join('');
+
+      // Sync Sunday checkboxes
+      const sunA = Boolean(state.sundayDone.sunA);
+      const sunB = Boolean(state.sundayDone.sunB);
+      document.getElementById('chk-sun-a').checked = sunA;
+      document.getElementById('chk-sun-b').checked = sunB;
+      document.getElementById('sunday-row-a').classList.toggle('done', sunA);
+      document.getElementById('sunday-row-b').classList.toggle('done', sunB);
+
+      if (state.dayMode === 'sunday') {
+        const sunCount = (sunA ? 1 : 0) + (sunB ? 1 : 0);
+        document.getElementById('daily-count-label').textContent = `${sunCount}/2 Sunday blocks checked`;
+      } else {
+        const wkCount = Object.values(state.dailyDone).filter(Boolean).length;
+        document.getElementById('daily-count-label').textContent = `${wkCount}/${DAILY_SCHEDULE.length} blocks checked`;
+      }
+    }
+
+    function toggleDailyBlock(blockId) {
+      const next = !state.dailyDone[blockId];
+      state.dailyDone[blockId] = next;
+      renderDailyProtocol();
+      saveState();
+      if (next) showXpToast('+40 XP · Daily Block Logged!');
+    }
+
+    function toggleSundayBlock(key) {
+      const next = !state.sundayDone[key];
+      state.sundayDone[key] = next;
+      renderDailyProtocol();
+      saveState();
+      if (next) showXpToast('+40 XP · Sunday Session Logged!');
+    }
+
+    function resetDailyBlocks() {
+      state.dailyDone = {};
+      state.sundayDone = { sunA: false, sunB: false };
+      renderDailyProtocol();
+      saveState();
+      showXpToast('Daily checklist cleared');
+    }
+
+    function launchBlockTimer(mins, label) {
+      selectPreset(mins, 'DAILY BLOCK SPRINT', `Scheduled Block (${label})`);
+      switchTab('timer');
+    }
+
+    // ========================================================================
+    // 8. 6-WEEK SYLLABUS & 47-CHAPTER TRIAGE (TAB 2)
+    // ========================================================================
+    function setSyllabusSub(sub) {
+      state.syllabusSub = sub;
+      document.querySelectorAll('#view-plan .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-subview') === sub);
+      });
+      document.getElementById('sub-weeks').classList.toggle('hidden', sub !== 'weeks');
+      document.getElementById('sub-triage').classList.toggle('hidden', sub !== 'triage');
+      renderSyllabus();
+      saveState();
+    }
+
+    function renderChapterRowHtml(ch) {
+      const tier = getChapterTier(ch);
+      const completedSteps = ch.steps.filter(Boolean).length;
+      const isDone = ch.done || completedSteps === 5;
+      const dotsHtml = ch.steps.map(s => `<span class="p-dot ${s ? 'filled' : ''}"></span>`).join('');
+
+      return `
+        <div class="check-row ${isDone ? 'done' : ''}">
+          <input type="checkbox" class="tactile-box" ${isDone ? 'checked' : ''} onchange="toggleChapterDone('${ch.id}')" />
+          <div class="row-body" onclick="openChapterSheet('${ch.id}')">
+            <div class="row-title">${ch.name}</div>
+            <div class="row-meta">
+              <span class="stamp ${tier.stampClass}">${tier.label} · ${tier.totalXp} XP</span>
+              <span class="stamp stamp-core">${ch.sub} · Wk ${ch.wk}</span>
+              <span class="stamp stamp-overlap">${ch.overlap}</span>
+            </div>
+          </div>
+          <button type="button" class="dot-meter-btn" onclick="openChapterSheet('${ch.id}')" title="5-Step Chapter Protocol">
+            ${dotsHtml}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSyllabus() {
+      // Week 1–8 Chips
+      const weekRail = document.getElementById('week-pills-rail');
+      weekRail.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(wk => {
+        const label = wk <= 6 ? `Week ${wk}` : `Week ${wk} (Exam)`;
+        return `<button type="button" class="chip ${state.selectedWeek === wk ? 'active' : ''}" onclick="selectWeek(${wk})">${label}</button>`;
+      }).join('');
+
+      // Selected Week Detail Card
+      const detailCard = document.getElementById('week-detail-card');
+      const wk = state.selectedWeek;
+      if (wk <= 6) {
+        const wkChapters = state.chapters.filter(c => c.wk === wk);
+        const wkDone = wkChapters.filter(c => c.done || c.steps.filter(Boolean).length === 5).length;
+        detailCard.innerHTML = `
+          <div class="card-header">
+            <div>
+              <div class="kicker">WEEK ${wk} · ${WEEK_RANGES[wk]}</div>
+              <div class="card-title">Asymmetric Heavy + Blitz Sprint (${wkChapters.length} Ch)</div>
+            </div>
+            <span class="stamp stamp-core">${wkDone}/${wkChapters.length} DONE</span>
+          </div>
+          ${wkChapters.map(renderChapterRowHtml).join('')}
+        `;
+      } else {
+        const p2 = state.phase2[wk];
+        const p2Done = p2.tasks.filter(t => t.done).length;
+        detailCard.innerHTML = `
+          <div class="card-header">
+            <div>
+              <div class="kicker">WEEK ${wk} · ${p2.dates}</div>
+              <div class="card-title">${p2.title}</div>
+            </div>
+            <span class="stamp stamp-xp">+50 XP / TASK</span>
+          </div>
+          ${p2.tasks.map((task, idx) => `
+            <div class="check-row ${task.done ? 'done' : ''}">
+              <input type="checkbox" class="tactile-box" ${task.done ? 'checked' : ''} onchange="togglePhase2Task(${wk}, ${idx})" />
+              <div class="row-body" onclick="togglePhase2Task(${wk}, ${idx})">
+                <div class="row-title">${task.label}</div>
+                <div class="row-meta">
+                  <span class="stamp stamp-xp">+50 XP</span>
+                  <span class="stamp stamp-neutral">${p2Done}/${p2.tasks.length} Phase 2</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      // All 47 Chapters Triage Filter Rail
+      const filters = ['ALL', 'BOSS', 'HIGH', 'CORE', 'LITE', 'Physics', 'Chemistry', 'Maths', 'Pending', 'Done'];
+      document.getElementById('triage-filter-rail').innerHTML = filters.map(f =>
+        `<button type="button" class="chip ${state.triageFilter === f ? 'active' : ''}" onclick="setTriageFilter('${f}')">${f}</button>`
+      ).join('');
+
+      const filtered = state.chapters.filter(ch => {
+        const isDone = ch.done || ch.steps.filter(Boolean).length === 5;
+        if (state.triageFilter === 'ALL') return true;
+        if (state.triageFilter === 'Pending') return !isDone;
+        if (state.triageFilter === 'Done') return isDone;
+        if (['BOSS', 'HIGH', 'CORE', 'LITE'].includes(state.triageFilter)) return ch.tierKey === state.triageFilter;
+        return ch.sub === state.triageFilter;
+      });
+
+      document.getElementById('triage-list-card').innerHTML = `
+        <div class="card-header">
+          <div>
+            <div class="kicker">ALL 47 CLASS 12 PCM CHAPTERS</div>
+            <div class="card-title">Filtered View: ${state.triageFilter} (${filtered.length})</div>
+          </div>
+          <span class="stamp stamp-neutral">TAP ROW FOR 5 STEPS</span>
+        </div>
+        ${filtered.length ? filtered.map(renderChapterRowHtml).join('') : '<div style="font-size:12.5px; color:var(--ink-secondary); padding:8px 0;">No chapters match this filter.</div>'}
+      `;
+    }
+
+    function selectWeek(wk) {
+      state.selectedWeek = wk;
+      renderSyllabus();
+      saveState();
+    }
+
+    function setTriageFilter(filter) {
+      state.triageFilter = filter;
+      renderSyllabus();
+      saveState();
+    }
+
+    function toggleChapterDone(chId) {
+      const ch = state.chapters.find(c => c.id === chId);
+      if (!ch) return;
+      const tier = getChapterTier(ch);
+      const next = !ch.done;
+      ch.done = next;
+      ch.steps = next ? [true, true, true, true, true] : [false, false, false, false, false];
+      renderSyllabus();
+      saveState();
+      if (next) showXpToast(`+${tier.totalXp} XP · ${ch.name} Mastered!`);
+    }
+
+    function togglePhase2Task(wk, idx) {
+      const task = state.phase2[wk]?.tasks[idx];
+      if (!task) return;
+      task.done = !task.done;
+      renderSyllabus();
+      saveState();
+      if (task.done) showXpToast('+50 XP · Exam Readiness Task Done!');
+    }
+
+    // 5-Step Per-Chapter Bottom Sheet
+    let activeSheetChapterId = null;
+
+    function openChapterSheet(chId) {
+      const ch = state.chapters.find(c => c.id === chId);
+      if (!ch) return;
+      activeSheetChapterId = chId;
+      const tier = getChapterTier(ch);
+
+      document.getElementById('sheet-ch-meta').textContent = `WEEK ${ch.wk} · ${ch.sub.toUpperCase()} · ${tier.label} (${tier.totalXp} XP)`;
+      document.getElementById('sheet-ch-title').textContent = ch.name;
+
+      document.getElementById('sheet-steps-list').innerHTML = PROTOCOL_STEP_LABELS.map((stepText, idx) => {
+        const checked = Boolean(ch.steps[idx]);
+        return `
+          <div class="check-row ${checked ? 'done' : ''}">
+            <input type="checkbox" class="tactile-box" ${checked ? 'checked' : ''} onchange="toggleChapterStep('${ch.id}', ${idx})" />
+            <div class="row-body" onclick="toggleChapterStep('${ch.id}', ${idx})">
+              <div class="row-title">${stepText}</div>
+              <div class="row-meta"><span class="stamp stamp-xp">+${tier.stepXp} XP</span></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('sheet-ch-rule').innerHTML = `
+        <div class="alert-kicker">${tier.label} CHAPTER COMPLETION BONUS: +${tier.bonusXp} XP</div>
+        <div class="alert-copy">Complete all 5 steps to earn ${tier.totalXp} XP total and lock ${ch.name} into your Rolling 5-Card Recall Deck.</div>
+      `;
+
+      document.getElementById('chapter-sheet').classList.remove('hidden');
+    }
+
+    function closeChapterSheet() {
+      document.getElementById('chapter-sheet').classList.add('hidden');
+      activeSheetChapterId = null;
+    }
+
+    function toggleChapterStep(chId, stepIdx) {
+      const ch = state.chapters.find(c => c.id === chId);
+      if (!ch) return;
+      const tier = getChapterTier(ch);
+      const next = !ch.steps[stepIdx];
+      ch.steps[stepIdx] = next;
+      const allDone = ch.steps.every(Boolean);
+      const wasDone = ch.done;
+      ch.done = allDone;
+
+      openChapterSheet(chId);
+      renderSyllabus();
+      saveState();
+
+      if (next) {
+        const bonus = (!wasDone && allDone) ? tier.bonusXp : 0;
+        showXpToast(`+${tier.stepXp + bonus} XP · Step ${stepIdx + 1}/5 Complete!`);
+      }
+    }
+
+    function logErrorFromSheet() {
+      const ch = state.chapters.find(c => c.id === activeSheetChapterId);
+      closeChapterSheet();
+      switchTab('errors');
+      if (ch) {
+        selectErrSub(ch.sub);
+        const chapInput = document.getElementById('err-chap');
+        if (chapInput) {
+          chapInput.value = ch.name;
+          document.getElementById('err-text')?.focus();
+        }
+      }
+    }
+
+    // ========================================================================
+    // 9. POMODORO SPRINT TIMER (TAB 3)
+    // ========================================================================
+    let timerPresetMins = 25;
+    let timerSecondsLeft = 25 * 60;
+    let timerIntervalId = null;
+
+    function buildDialTicks() {
+      const ticksGroup = document.getElementById('dial-ticks');
+      if (!ticksGroup) return;
+      let svgHtml = '';
+      for (let i = 0; i < 60; i++) {
+        const angle = (i * 6 - 90) * (Math.PI / 180);
+        const isMajor = i % 5 === 0;
+        const r1 = isMajor ? 92 : 96;
+        const r2 = 100;
+        const x1 = (110 + r1 * Math.cos(angle)).toFixed(1);
+        const y1 = (110 + r1 * Math.sin(angle)).toFixed(1);
+        const x2 = (110 + r2 * Math.cos(angle)).toFixed(1);
+        const y2 = (110 + r2 * Math.sin(angle)).toFixed(1);
+        svgHtml += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--hairline-strong)" stroke-width="${isMajor ? 1.8 : 1}" />`;
+      }
+      ticksGroup.innerHTML = svgHtml;
+    }
+
+    function renderTimer() {
+      const mins = Math.floor(timerSecondsLeft / 60);
+      const secs = timerSecondsLeft % 60;
+      document.getElementById('timer-readout').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const totalSec = timerPresetMins * 60;
+      const arcCirc = 527.79;
+      const progress = totalSec > 0 ? Math.max(0, Math.min(1, timerSecondsLeft / totalSec)) : 1;
+      document.getElementById('timer-arc').setAttribute('stroke-dashoffset', (arcCirc * (1 - progress)).toFixed(2));
+
+      const statusText = timerIntervalId ? 'RUNNING' : 'READY';
+      document.getElementById('timer-sub-readout').textContent = `${statusText} · ${state.sprintsCompleted} SPRINTS`;
+      document.getElementById('btn-timer-toggle').textContent = timerIntervalId ? '⏸ Pause Sprint' : '▶ Start Sprint';
+    }
+
+    function toggleTimer() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+        renderTimer();
+        return;
+      }
+
+      timerIntervalId = setInterval(() => {
+        if (timerSecondsLeft > 0) {
+          timerSecondsLeft--;
+          renderTimer();
+        } else {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+          state.sprintsCompleted = (state.sprintsCompleted || 0) + 1;
+          timerSecondsLeft = timerPresetMins * 60;
+          playCompletionChime();
+          renderTimer();
+          saveState();
+          showXpToast('+50 XP · Pomodoro Sprint Complete!');
+        }
+      }, 1000);
+
+      renderTimer();
+    }
+
+    function resetTimer() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      timerSecondsLeft = timerPresetMins * 60;
+      renderTimer();
+    }
+
+    function selectPreset(mins, kicker, label) {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      timerPresetMins = mins;
+      timerSecondsLeft = mins * 60;
+      document.getElementById('timer-kicker').textContent = kicker;
+      document.getElementById('timer-label').textContent = label;
+      document.getElementById('timer-preset-tag').textContent = `${mins} MIN · +50 XP`;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-mins')) === mins);
+      });
+
+      renderTimer();
+    }
+
+    function logCompletedSprintManual() {
+      state.sprintsCompleted = (state.sprintsCompleted || 0) + 1;
+      playCompletionChime();
+      renderTimer();
+      saveState();
+      showXpToast('+50 XP · Offline Sprint Logged!');
+    }
+
+    // ========================================================================
+    // 10. RULED 3-LINE ERROR LOG (TAB 4)
+    // ========================================================================
+    function selectErrSub(sub) {
+      state.selectedErrSub = sub;
+      document.querySelectorAll('#err-sub-pills .sub-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sub') === sub);
+      });
+    }
+
+    function addErrorEntry(event) {
+      event.preventDefault();
+      const chapEl = document.getElementById('err-chap');
+      const textEl = document.getElementById('err-text');
+      const chap = chapEl.value.trim();
+      const text = textEl.value.trim();
+      if (!chap || !text) return;
+
+      const todayStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+      state.errors.unshift({
+        id: 'err_' + Date.now(),
+        sub: state.selectedErrSub || 'Physics',
+        chap,
+        text,
+        redone: false,
+        date: todayStr
+      });
+
+      chapEl.value = '';
+      textEl.value = '';
+      renderErrorList();
+      saveState();
+      showXpToast('+35 XP · Mistake Pinned to Error Log!');
+    }
+
+    function toggleErrorRedone(errId) {
+      const entry = state.errors.find(e => e.id === errId);
+      if (!entry) return;
+      entry.redone = !entry.redone;
+      renderErrorList();
+      saveState();
+      if (entry.redone) showXpToast('Error Card Marked Redone ✓');
+    }
+
+    function deleteErrorEntry(errId) {
+      state.errors = state.errors.filter(e => e.id !== errId);
+      renderErrorList();
+      saveState();
+      showXpToast('Error Card Removed');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderErrorList() {
+      const listEl = document.getElementById('error-list-container');
+      const total = state.errors.length;
+      const toRedo = state.errors.filter(e => !e.redone).length;
+
+      document.getElementById('error-count-stamp').textContent = `${total} LOGGED`;
+      document.getElementById('redo-counter-label').textContent = `${toRedo} TO REDO`;
+
+      if (total === 0) {
+        listEl.innerHTML = `<div style="font-size: 12.5px; color: var(--ink-secondary); padding: 8px 0;">No error cards yet. Log 3 traps every night at 21:15 (+35 XP each).</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.errors.map(err => `
+        <div class="error-entry" style="${err.redone ? 'opacity: 0.6;' : ''}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
+              <span class="stamp stamp-core">${escapeHtml(err.sub)}</span>
+              <strong style="font-size: 13px;">${escapeHtml(err.chap)}</strong>
+              <span class="mono" style="font-size: 10px; color: var(--ink-secondary);">${escapeHtml(err.date)}</span>
+            </div>
+            <div style="display: flex; gap: 5px;">
+              <button type="button" class="row-action-btn" onclick="toggleErrorRedone('${err.id}')">${err.redone ? 'Redone ✓' : 'Mark Redone'}</button>
+              <button type="button" class="row-action-btn" onclick="deleteErrorEntry('${err.id}')" aria-label="Delete Error">✕</button>
+            </div>
+          </div>
+          <pre class="error-pre">${escapeHtml(err.text)}</pre>
+        </div>
+      `).join('');
+    }
+
+    // ========================================================================
+    // 11. REWARD VAULT & TREAT COUNTER (TAB 5)
+    // ========================================================================
+    function renderRewardsView() {
+      const t = computeTelemetry();
+
+      document.getElementById('rew-spendable-xp').textContent = t.spendableXp.toLocaleString();
+      document.getElementById('rew-unclaimed-tokens').textContent = String(t.unclaimedTokens);
+      document.getElementById('rew-claimed-total').textContent = String(t.treatsClaimed);
+      document.getElementById('shop-xp-tag').textContent = `${t.spendableXp.toLocaleString()} XP AVAIL`;
+
+      // Instant XP Redemption Shop
+      document.getElementById('treat-shop-grid').innerHTML = TREAT_SHOP.map(item => {
+        const canAfford = t.spendableXp >= item.cost;
+        return `
+          <div class="treat-card">
+            <div>
+              <div class="treat-icon-wrap" style="background-color: ${item.bg}; color: ${item.fg};">
+                ${TREAT_SVGS[item.key]}
+              </div>
+              <div class="treat-title">${item.name}</div>
+              <div class="treat-desc">${item.desc}</div>
+            </div>
+            <button type="button" class="btn-redeem" ${canAfford ? '' : 'disabled'} onclick="redeemTreat('${item.id}')">
+              ${canAfford ? `REDEEM · ${item.cost} XP` : `NEED ${item.cost} XP`}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Lifetime XP Milestones
+      const unlockedCount = MILESTONES.filter(m => t.lifetimeXp >= m.xp).length;
+      document.getElementById('milestone-progress-tag').textContent = `${unlockedCount} / ${MILESTONES.length}`;
+
+      document.getElementById('milestone-list-container').innerHTML = MILESTONES.map(ms => {
+        const isUnlocked = t.lifetimeXp >= ms.xp;
+        const isClaimed = Boolean(state.claimedMilestones[ms.id]);
+        return `
+          <div class="milestone-row ${isUnlocked ? 'unlocked' : ''}">
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+              <div class="treat-icon-wrap" style="width: 38px; height: 38px; background-color: var(--surface-card); color: var(--ink-primary); flex-shrink: 0;">
+                ${TREAT_SVGS[ms.key]}
+              </div>
+              <div style="min-width: 0;">
+                <div style="font-size: 13px; font-weight: 800;">${ms.title}</div>
+                <div class="mono" style="font-size: 10.5px; color: var(--ink-secondary);">${ms.sub} · ${ms.xp.toLocaleString()} XP</div>
+              </div>
+            </div>
+            ${
+              isClaimed
+                ? '<span class="stamp stamp-core">CLAIMED ✓</span>'
+                : isUnlocked
+                ? `<button type="button" class="btn-primary" style="height: 34px; padding: 0 12px; font-size: 11px;" onclick="claimMilestone('${ms.id}')">CLAIM FREE</button>`
+                : `<span class="stamp stamp-neutral">${ms.xp.toLocaleString()} XP</span>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      // Stamped Receipts
+      document.getElementById('receipt-count-tag').textContent = `${state.receipts.length} RECEIPTS`;
+      const receiptEl = document.getElementById('reward-receipt-list');
+      if (state.receipts.length === 0) {
+        receiptEl.innerHTML = `<div style="font-size: 12.5px; color: var(--ink-secondary); padding: 6px 0;">No treats claimed yet. Earn XP from chapters, sprints &amp; error logs to unlock your first reward!</div>`;
+      } else {
+        receiptEl.innerHTML = state.receipts.map(r => `
+          <div class="milestone-row">
+            <div>
+              <div style="font-size: 13px; font-weight: 800;">${escapeHtml(r.title)}</div>
+              <div class="mono" style="font-size: 10.5px; color: var(--ink-secondary);">${escapeHtml(r.source)} · ${escapeHtml(r.date)}</div>
+            </div>
+            <span class="stamp stamp-xp">STAMPED ✓</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function redeemTreat(shopId) {
+      const item = TREAT_SHOP.find(t => t.id === shopId);
+      const tel = computeTelemetry();
+      if (!item || tel.spendableXp < item.cost) return;
+
+      state.spentXp = (state.spentXp || 0) + item.cost;
+      const todayStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+      state.receipts.unshift({
+        id: 'rec_' + Date.now(),
+        title: item.name,
+        source: `Shop Redemption (-${item.cost} XP)`,
+        date: todayStr
+      });
+
+      playCompletionChime();
+      renderRewardsView();
+      saveState();
+      showXpToast(`Claimed: ${item.name}!`);
+    }
+
+    function claimMilestone(msId) {
+      const ms = MILESTONES.find(m => m.id === msId);
+      const tel = computeTelemetry();
+      if (!ms || tel.lifetimeXp < ms.xp || state.claimedMilestones[msId]) return;
+
+      state.claimedMilestones[msId] = true;
+      const todayStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+      state.receipts.unshift({
+        id: 'rec_' + Date.now(),
+        title: ms.title,
+        source: `Milestone Unlock (${ms.xp.toLocaleString()} XP)`,
+        date: todayStr
+      });
+
+      playCompletionChime();
+      renderRewardsView();
+      saveState();
+      showXpToast(`Milestone Claimed: ${ms.title}!`);
+    }
+
+    // ========================================================================
+    // 12. APP ICON STUDIO, PWA MANIFEST, BACKUP & FULL 0% RESET
     // ========================================================================
     let manifestBlobUrl = null;
 
@@ -2268,21 +3367,49 @@
       const s = size / 192;
       ctx.clearRect(0, 0, size, size);
 
-      // Base background
-      ctx.fillStyle = cfg.bg || '#0B101B';
+      const primary = cfg.bg || '#F24E1E';
+      const accent = cfg.fg || '#111111';
+      const label = (cfg.text || '✓').trim().slice(0, 4);
+
+      if (cfg.style === 'circle') {
+        // Transparent background + Crisp Circular Orange Badge + Solid Black Checkmark
+        ctx.fillStyle = primary;
+        ctx.beginPath();
+        ctx.arc(96 * s, 96 * s, 84 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (label === '✓' || label === '') {
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 20 * s;
+          ctx.lineCap = 'butt';
+          ctx.lineJoin = 'miter';
+          ctx.beginPath();
+          ctx.moveTo(57 * s, 100 * s);
+          ctx.lineTo(84 * s, 127 * s);
+          ctx.lineTo(137 * s, 70 * s);
+          ctx.stroke();
+        } else {
+          const fSize = label.length <= 2 ? 56 : (label.length === 3 ? 44 : 36);
+          ctx.fillStyle = accent;
+          ctx.font = `800 ${Math.round(fSize * s)}px monospace, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, 96 * s, 98 * s);
+        }
+        return;
+      }
+
+      // Full-bleed square canvas for HUD Ring & Stamp styles
+      ctx.fillStyle = primary;
       ctx.fillRect(0, 0, size, size);
 
-      const accent = cfg.fg || '#38BDF8';
-
       if (cfg.style === 'hud') {
-        // Subtle radial glow
         const grad = ctx.createRadialGradient(96 * s, 96 * s, 10 * s, 96 * s, 96 * s, 92 * s);
         grad.addColorStop(0, accent + '33');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
 
-        // Outer dashed orbital ring
         ctx.save();
         ctx.strokeStyle = accent + '77';
         ctx.lineWidth = 3 * s;
@@ -2292,7 +3419,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Inner precision reticle arc
         ctx.strokeStyle = accent;
         ctx.lineWidth = 6 * s;
         ctx.lineCap = 'round';
@@ -2300,14 +3426,12 @@
         ctx.arc(96 * s, 96 * s, 60 * s, -Math.PI * 0.78, Math.PI * 0.62);
         ctx.stroke();
 
-        // Cardinal HUD tick marks
         ctx.fillStyle = accent;
         ctx.fillRect(94 * s, 14 * s, 4 * s, 10 * s);
         ctx.fillRect(94 * s, 168 * s, 4 * s, 10 * s);
         ctx.fillRect(14 * s, 94 * s, 10 * s, 4 * s);
         ctx.fillRect(168 * s, 94 * s, 10 * s, 4 * s);
       } else {
-        // Analogue Material 3 Double Stamp Border
         ctx.strokeStyle = accent + '55';
         ctx.lineWidth = 2.5 * s;
         ctx.strokeRect(16 * s, 16 * s, 160 * s, 160 * s);
@@ -2316,13 +3440,10 @@
         ctx.lineWidth = 5 * s;
         ctx.strokeRect(24 * s, 24 * s, 144 * s, 144 * s);
 
-        // Top micro telemetry bar
         ctx.fillStyle = accent + '33';
         ctx.fillRect(36 * s, 36 * s, 120 * s, 12 * s);
       }
 
-      // Badge Text / Emoji
-      const label = (cfg.text || 'HUD').trim().slice(0, 4);
       const fontSize = label.length <= 2 ? 54 : (label.length === 3 ? 44 : 36);
       ctx.fillStyle = cfg.style === 'hud' ? '#FFFFFF' : accent;
       ctx.font = `800 ${Math.round(fontSize * s)}px monospace, sans-serif`;
@@ -2350,15 +3471,15 @@
         if (apple) apple.href = icon192;
 
         const manifest = {
-          name: 'HSC · CET · JEE Gamified Desk',
-          short_name: (cfg.text || '12W') + ' Desk',
+          name: 'HSC · CET · JEE — Field Desk & Telemetry HUD',
+          short_name: 'HSC Desk',
           start_url: window.location.href,
           display: 'standalone',
-          background_color: cfg.bg || '#0B101B',
-          theme_color: cfg.bg || '#0B101B',
+          background_color: '#F4F0E8',
+          theme_color: cfg.bg || '#F24E1E',
           icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' }
           ]
         };
 
@@ -2371,11 +3492,12 @@
     }
 
     function syncIconCustomizerUI() {
-      const cfg = state.iconConfig || { ...ICON_PRESETS.hud };
+      const cfg = state.iconConfig || { ...ICON_PRESETS.marty };
       document.getElementById('icon-text-input').value = cfg.text;
       document.getElementById('icon-bg-picker').value = cfg.bg;
       document.getElementById('icon-fg-picker').value = cfg.fg;
 
+      document.getElementById('btn-icon-style-circle').classList.toggle('active', cfg.style === 'circle');
       document.getElementById('btn-icon-style-hud').classList.toggle('active', cfg.style === 'hud');
       document.getElementById('btn-icon-style-stamp').classList.toggle('active', cfg.style === 'stamp');
 
@@ -2413,7 +3535,7 @@
     }
 
     function saveAndApplyManifestIcon() {
-      if (!state.iconConfig.text.trim()) state.iconConfig.text = 'HUD';
+      if (!state.iconConfig.text.trim()) state.iconConfig.text = '✓';
       applyManifestIcons(state.iconConfig);
       saveState();
       syncIconCustomizerUI();
@@ -2422,7 +3544,7 @@
 
     function initPwa() {
       try {
-        applyManifestIcons(state.iconConfig || ICON_PRESETS.hud);
+        applyManifestIcons(state.iconConfig || ICON_PRESETS.marty);
 
         if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
           const sw = `
@@ -2430,7 +3552,7 @@
             self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
             self.addEventListener('fetch', e => {
               if (e.request.method !== 'GET') return;
-              e.respondWith(caches.open('12w-gamified-v1').then(cache =>
+              e.respondWith(caches.open('hsc-desk-6wk-v1').then(cache =>
                 cache.match(e.request).then(res => res || fetch(e.request).then(net => {
                   if (net && net.status === 200) cache.put(e.request, net.clone());
                   return net;
@@ -2448,13 +3570,19 @@
       syncIconCustomizerUI();
       document.getElementById('backup-sheet').classList.remove('hidden');
       const statusEl = document.getElementById('storage-persist-status');
-      if (navigator.storage && navigator.storage.persist) {
-        const persisted = await navigator.storage.persisted() || await navigator.storage.persist();
-        statusEl.textContent = persisted
-          ? 'Storage Protected (Persistent Mode Active)'
-          : 'Local Storage Active (Install PWA to Lock Data)';
-      } else {
-        statusEl.textContent = 'Browser LocalStorage Active';
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          const persisted = (await navigator.storage.persisted()) || (await navigator.storage.persist());
+          statusEl.textContent = persisted
+            ? 'Storage Protected (Persistent Mode Active)'
+            : 'Local Storage Active (Install PWA to Lock Data)';
+        } else {
+          statusEl.textContent = SafeStorage.isPersistentAvailable()
+            ? 'Browser LocalStorage Active'
+            : 'Sandboxed In-Memory Storage Active';
+        }
+      } catch (e) {
+        statusEl.textContent = 'Safe Local Storage Active';
       }
       if (focusReset) armResetConfirm();
     }
@@ -2475,15 +3603,15 @@
 
     function executeFullReset() {
       const currentTheme = state.theme;
-      const currentIcon = state.iconConfig ? { ...state.iconConfig } : { ...ICON_PRESETS.hud };
-      localStorage.removeItem(STORAGE_KEY);
+      const currentIcon = state.iconConfig ? { ...state.iconConfig } : { ...ICON_PRESETS.marty };
+      SafeStorage.remove(STORAGE_KEY);
       state = buildFreshZeroState();
       state.theme = currentTheme;
       state.iconConfig = currentIcon;
       resetTimer();
       saveState();
       applyTheme();
-      renderDailyProtocol();
+      setDayMode('weekday');
       renderSyllabus();
       renderErrorList();
       renderRewardsView();
@@ -2492,11 +3620,11 @@
     }
 
     function exportBackupJson() {
-      const payload = { app: 'HSC_M3_GAMIFIED_HUD', exportedAt: new Date().toISOString(), state };
+      const payload = { app: 'HSC_M3_6WK_DESK', exportedAt: new Date().toISOString(), state };
       const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `hsc-gamified-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `hsc-desk-backup-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2511,15 +3639,15 @@
       reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          const next = parsed.state && parsed.state.chapters ? parsed.state : parsed;
-          if (!Array.isArray(next.chapters)) {
+          const candidate = parsed.state && parsed.state.chapters ? parsed.state : parsed;
+          if (!Array.isArray(candidate.chapters)) {
             showXpToast('Invalid backup file');
             return;
           }
-          state = { ...buildFreshZeroState(), ...next };
+          state = hydrateAndValidateState(candidate);
           saveState();
           applyTheme();
-          renderDailyProtocol();
+          setDayMode(state.dayMode);
           renderSyllabus();
           renderErrorList();
           renderRewardsView();
@@ -2527,10 +3655,21 @@
           showXpToast('Backup restored!');
         } catch (err) {
           showXpToast('Could not read JSON');
+        } finally {
+          event.target.value = '';
         }
       };
       reader.readAsText(file);
     }
+
+    // Global ESC Key Support for Modals & Sheets
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeStatsHud();
+        closeChapterSheet();
+        closeBackupSheet();
+      }
+    });
 
     // ========================================================================
     // 13. BOOTSTRAP
@@ -2542,14 +3681,15 @@
       applyTheme();
       buildDialTicks();
       renderTimer();
-      renderDailyProtocol();
+      setDayMode(state.dayMode);
       renderSyllabus();
       renderErrorList();
       renderRewardsView();
       syncAllTelemetry();
-      selectErrSub(state.selectedErrSub || 'Physics');
-      switchTab(state.tab || 'today');
+      selectErrSub(state.selectedErrSub);
+      switchTab(state.tab);
     });
   </script>
 </body>
 </html>
+```
